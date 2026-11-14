@@ -10,7 +10,7 @@
 // Les données (collection, photos) restent dans localStorage/IndexedDB,
 // ce service worker ne touche à rien de tout ça.
 
-const CACHE_NAME = 'yugen-bonsai-shell-v2';
+const CACHE_NAME = 'yugen-bonsai-shell-v3';
 
 const CORE_ASSETS = [
   './',
@@ -58,18 +58,28 @@ self.addEventListener('fetch', (event) => {
   const isAppShellDoc = isNavigation || url.pathname.endsWith('index.html');
 
   if (isAppShellDoc) {
-    // Network-first : toujours essayer d'avoir la dernière version en ligne
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
-          return res;
-        })
-        .catch(() =>
-          caches.match('./index.html').then((cached) => cached || caches.match('./'))
-        )
-    );
+    // Network-first AVEC délai : sur le terrain (réseau faible), on n'attend pas
+    // plus de 2,5 s le réseau — on ouvre la copie locale tout de suite, et la
+    // nouvelle version téléchargée en arrière-plan servira à la prochaine ouverture.
+    const reseau = fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+      }
+      return res;
+    });
+    event.waitUntil(reseau.catch(() => {}));
+    event.respondWith((async () => {
+      const cached = await caches.match('./index.html') || await caches.match('./');
+      if (!cached) return reseau; // première ouverture : pas d'autre choix que le réseau
+      const delai = new Promise((resolve) => setTimeout(() => resolve(null), 2500));
+      try {
+        const res = await Promise.race([reseau, delai]);
+        return (res && res.ok) ? res : cached;
+      } catch (e) {
+        return cached;
+      }
+    })());
     return;
   }
 

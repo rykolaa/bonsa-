@@ -3023,6 +3023,7 @@ async function _fantomesSurGitHub(cles){
 // Liste [{a, p, cle}] des photos sans image pour un arbre (ou toute la collection)
 function _listeFantomes(arbreId){
   const out = [];
+  if(!window._photosPretes) return out; // photos encore en cours de chargement
   db.arbres.forEach(a=>{
     if(arbreId!=null && a.id!==arbreId) return;
     (a.photos||[]).forEach(p=>{ if(!p.dataUrl) out.push({a, p, cle:'ph:'+_photoKey(a.id,p.id)}); });
@@ -3282,6 +3283,13 @@ function openDetail(id){
   const a = db.arbres.find(x=>x.id===id);
   if(!a) return;
   state.selectedDetailId = id;
+  if(!window._photosPretes && (a.photos||[]).some(p=>!p.dataUrl) && !_arbresEnChargement.has(id)){
+    _arbresEnChargement.add(id);
+    chargerPhotosArbre(a).then(()=>{
+      const ov = document.getElementById('detail-overlay');
+      if(state.selectedDetailId===id && ov && ov.style.display==='flex') openDetail(id);
+    }).catch(()=>{}).finally(()=>{ _arbresEnChargement.delete(id); });
+  }
   const days = daysUntil(a.prochain_soin);
   const photos = a.photos||[];
   const coverPhoto = (a.cover_photo_id ? photos.find(p=>p.id===a.cover_photo_id&&p.dataUrl) : null) || photos.find(p=>p.dataUrl);
@@ -3323,7 +3331,7 @@ function openDetail(id){
     </div>
     <div class="dp-head-actions" style="display:flex;gap:6px;align-items:center;overflow-x:auto;max-width:100%">
       <button class="btn btn-icon" style="border:none;font-size:22px;line-height:1;flex-shrink:0" onclick="closeDetail()">×</button>
-      ${(a.photos||[]).filter(p=>!p.dataUrl).length > 0 ? `<button class="btn" style="font-size:11px;padding:3px 10px;background:#f5e6e6;color:var(--rust);border:1px solid #e0b0b0;flex-shrink:0" onclick="nettoyerPhotosFantomes(${a.id})" title="Supprimer les photos sans image">🧹 ${(a.photos||[]).filter(p=>!p.dataUrl).length} fantôme${(a.photos||[]).filter(p=>!p.dataUrl).length>1?'s':''}</button>` : ''}
+      ${window._photosPretes && (a.photos||[]).filter(p=>!p.dataUrl).length > 0 ? `<button class="btn" style="font-size:11px;padding:3px 10px;background:#f5e6e6;color:var(--rust);border:1px solid #e0b0b0;flex-shrink:0" onclick="nettoyerPhotosFantomes(${a.id})" title="Supprimer les photos sans image">🧹 ${(a.photos||[]).filter(p=>!p.dataUrl).length} fantôme${(a.photos||[]).filter(p=>!p.dataUrl).length>1?'s':''}</button>` : ''}
       <button class="btn btn-icon dp-photo-toggle" style="flex-shrink:0" onclick="toggleDetailPhoto()" title="Afficher/masquer la photo">🖼️</button>
       <button class="btn btn-icon" style="flex-shrink:0" onclick="openEditModal(${a.id})" title="Modifier">✏️</button>
       <button class="btn btn-icon" style="flex-shrink:0" onclick="openTravailModal(${a.id})" title="Ajouter travail">✂️</button>
@@ -3361,7 +3369,7 @@ function openDetail(id){
         ).join('')}
         <div class="dp-strip-add" onclick="openPhotoModal(${a.id})" title="Ajouter une photo">＋</div>
       </div>
-      ${photos.filter(p=>!p.dataUrl).length > 0 ? `
+      ${window._photosPretes && photos.filter(p=>!p.dataUrl).length > 0 ? `
       <button onclick="nettoyerPhotosFantomes(${a.id})" style="margin:4px 6px 0;font-size:11px;padding:3px 10px;background:#f5e6e6;color:var(--rust);border:1px solid #e0b0b0;border-radius:6px;cursor:pointer;width:calc(100% - 12px)">
         🧹 Supprimer les ${photos.filter(p=>!p.dataUrl).length} photo${photos.filter(p=>!p.dataUrl).length>1?'s':''} fantôme${photos.filter(p=>!p.dataUrl).length>1?'s':''}
       </button>` : ''}
@@ -8044,6 +8052,58 @@ async function _importerDocumentsData(liste){
 // Charge les dataUrl depuis IDB dans les objets photos en RAM (au démarrage ou après chargement JSON)
 async function chargerPhotosDepuisIDB(){ return chargerPhotosDepuisIDBProgressif(); }
 
+// ── DÉMARRAGE RAPIDE ─────────────────────────────────────────────────────────
+// Tant que toutes les photos ne sont pas lues (arrière-plan), _photosPretes=false :
+// une photo sans image n'est alors PAS une « fantôme » et la synchro attend.
+window._photosPretes = true;
+window._photosPromesse = null;
+const _arbresEnChargement = new Set();
+// Lit des photos précises dans IndexedDB (une seule transaction) et les met en mémoire
+async function _chargerPhotosCibles(cibles){ // cibles : [[cle, objetPhoto], ...]
+  const aLire = cibles.filter(([k,p])=>p && !p.dataUrl);
+  if(!aLire.length) return;
+  const res = await _idbAvecRetry(dbp => new Promise((resolve)=>{
+    const st = dbp.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE);
+    const out = new Array(aLire.length); let n = 0;
+    aLire.forEach(([k], i)=>{
+      const q = st.get(k);
+      q.onsuccess = ()=>{ out[i] = q.result; if(++n===aLire.length) resolve(out); };
+      q.onerror   = ()=>{ out[i] = null;     if(++n===aLire.length) resolve(out); };
+    });
+  }));
+  aLire.forEach(([k,p], i)=>{ const r = res[i]; if(r && r.dataUrl && !p.dataUrl) p.dataUrl = _versUrlAffichage(r.dataUrl); });
+}
+function _photoCouverture(a){
+  const ph = a.photos||[];
+  return (a.cover_photo_id ? ph.find(p=>p.id===a.cover_photo_id) : null) || ph[0] || null;
+}
+// Photo principale de chaque arbre (ce qu'affiche la grille) : quelques centaines de lectures ciblées
+async function chargerCouverturesIDB(){
+  const cibles = [];
+  db.arbres.forEach(a=>{ const p = _photoCouverture(a); if(p) cibles.push([_photoKey(a.id, p.id), p]); });
+  for(let i=0;i<cibles.length;i+=60) await _chargerPhotosCibles(cibles.slice(i, i+60));
+}
+// Toutes les photos d'un arbre (ouverture de sa fiche avant la fin du chargement de fond)
+async function chargerPhotosArbre(a){
+  await _chargerPhotosCibles((a.photos||[]).map(p=>[_photoKey(a.id, p.id), p]));
+}
+function _demarrerChargementPhotosFond(){
+  window._photosPretes = false;
+  window._photosPromesse = (async()=>{
+    await new Promise(r=>setTimeout(r, 400)); // laisser l'écran s'afficher d'abord
+    try{ await chargerPhotosDepuisIDBProgressif(); }
+    finally{
+      window._photosPretes = true;
+      window._photosPromesse = null;
+    }
+    // Rafraîchir la fiche ouverte (photos complètes, boutons « fantôme » éventuels)
+    try{
+      const ov = document.getElementById('detail-overlay');
+      if(ov && ov.style.display==='flex' && state.selectedDetailId!=null) openDetail(state.selectedDetailId);
+    }catch(_){}
+  })();
+}
+
 // Lecture progressive, lot par lot, sans copie intermédiaire de toutes les photos.
 async function chargerPhotosDepuisIDBProgressif(){
   const cibles = new Map();
@@ -9765,15 +9825,16 @@ async function initialiser(){
         if(collection.nextEngId) db.nextEngId = collection.nextEngId;
         if(collection.nextProdId) db.nextProdId = collection.nextProdId;
         if(collection.nextRempId) db.nextRempId = collection.nextRempId;
-        // 2. Recharger les photos depuis IndexedDB
-        await chargerPhotosDepuisIDBProgressif();
+        // 2. Démarrage rapide : d'abord la photo principale de chaque arbre (affichage
+        //    immédiat), puis toutes les autres photos en arrière-plan.
         reparerRempotagesDupliques();
-        // Synchronisation automatique au démarrage
-        try{ _syncEtatVisuel('ok'); if(ghCfg()) setTimeout(()=>syncGitHub(), 2000); }catch(_){}
+        try{ await chargerCouverturesIDB(); }catch(e){ console.warn('Couvertures', e); }
         render();
+        _demarrerChargementPhotosFond();
+        // Synchronisation automatique au démarrage (attend la fin du chargement des photos)
+        try{ _syncEtatVisuel('ok'); if(ghCfg()) setTimeout(()=>syncGitHub(), 2000); }catch(_){}
         const savedAt = data.savedAt ? new Date(data.savedAt).toLocaleString('fr-CH') : '';
-        const nbPhotos = db.arbres.reduce((s,a)=>(s+(a.photos||[]).filter(p=>p.dataUrl).length),0);
-        afficherIndicateur(`✓ Collection restaurée${savedAt?' ('+savedAt+')':''} — ${db.arbres.length} arbres · ${nbPhotos} photo${nbPhotos!==1?'s':''}`);
+        afficherIndicateur(`✓ Collection restaurée${savedAt?' ('+savedAt+')':''} — ${db.arbres.length} arbres`);
         // Ouvrir fiche si URL contient ?arbre=ID (scan QR code)
         const urlParams = new URLSearchParams(location.search);
         const arbreId = parseInt(urlParams.get('arbre'));
@@ -11466,6 +11527,7 @@ function _syncNomAppareil(){
 
 // ── Synchronisation complète ─────────────────────────────────────────────────
 async function syncGitHub(opts={}){
+  if(window._photosPromesse){ try{ await window._photosPromesse; }catch(_){} }
   const manuel = !!opts.manuel;
   const cfg = ghCfg(); if(!cfg) return;
   if(_sync.enCours){ _sync.relancer = true; return; }
