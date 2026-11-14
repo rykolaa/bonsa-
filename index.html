@@ -2157,7 +2157,7 @@ function renderCollection(c){
       return`<div class="card" onclick="openDetail(${a.id})" style="position:relative">
         <div class="card-thumb">
           ${lastPhoto
-            ?`<img src="${lastPhoto.dataUrl}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="${a.nom}">`
+            ?`<img src="${lastPhoto.dataUrl}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="${a.nom}">`
             :`<span style="font-size:56px">${getEmoji(a.espece)}</span>`}
           <span class="card-style-tag">${styleShort(a.style)}</span>
           <span onclick="event.stopPropagation();toggleEtiqSel(${esc(_idJs(a.id))})" style="position:absolute;top:6px;left:6px;width:22px;height:22px;background:${etiqSel.has(a.id)?'var(--moss)':'rgba(255,255,255,.75)'};border:2px solid ${etiqSel.has(a.id)?'var(--moss)':'rgba(0,0,0,.3)'};border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;z-index:10">${etiqSel.has(a.id)?'✓':''}</span>
@@ -2182,7 +2182,7 @@ function renderCollection(c){
         const photos = a.photos||[];
         const coverList = (a.cover_photo_id ? photos.find(p=>p.id===a.cover_photo_id&&p.dataUrl) : null) || photos.find(p=>p.dataUrl);
         return`<div class="list-row" onclick="openDetail(${a.id})">
-          <div class="list-thumb">${coverList?`<img src="${coverList.dataUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:6px" alt="${a.nom}">`:`${getEmoji(a.espece)}`}</div>
+          <div class="list-thumb">${coverList?`<img src="${coverList.dataUrl}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:6px" alt="${a.nom}">`:`${getEmoji(a.espece)}`}</div>
           <div><div style="font-weight:500">${a.nom}</div><div style="font-size:11px;color:var(--stone)">${a.num} · <span style="font-weight:700;color:${couleurCompletude(completudeArbre(a).pct)}">📋 ${completudeArbre(a).pct} %</span></div></div>
           <div style="font-size:12px;font-style:italic;color:var(--stone)">${a.espece}${getLatin(a.espece, a)?` — <em>${getLatin(a.espece, a)}</em>`:''}</div>
           <div style="font-size:12px">${styleShort(a.style)}</div>
@@ -2490,11 +2490,11 @@ async function rotateLbPhoto(){
     img.src = p.dataUrl;
   });
   // Mettre à jour en mémoire et IDB
-  p.dataUrl = rotated;
+  p.dataUrl = _versUrlAffichage(rotated);
   // Trouver l'arbre et la photo pour mettre à jour
   for(const a of db.arbres){
     const ph = (a.photos||[]).find(x=>x.id===p.id);
-    if(ph){ ph.dataUrl = rotated; break; }
+    if(ph){ ph.dataUrl = p.dataUrl; break; }
   }
   // Sauvegarder dans IDB — chercher l'arbreId pour construire la clé
   try{
@@ -4545,7 +4545,7 @@ async function reintegrerArbre(id){
     if(pot && pot.statut==='libre'){ pot.statut='utilisé'; pot.arbre_id=a.id; }
   }
   for(const p of (retour.photos||[])){
-    try{ p.dataUrl = await idbLirePhoto(retour.id, p.id) || null; }catch(_){ p.dataUrl = null; }
+    try{ p.dataUrl = _versUrlAffichage(await idbLirePhoto(retour.id, p.id)) || null; }catch(_){ p.dataUrl = null; }
   }
   db.arbres.push(retour);
   closeModal(); render(); autoSave();
@@ -7651,7 +7651,31 @@ async function _idbAvecRetry(fn){
 // Clé unique : "arbreId_photoId"
 function _photoKey(arbreId, photoId){ return `${arbreId}_${photoId}`; }
 
+// ── PHOTOS EN MÉMOIRE : URL blob: au lieu de la chaîne base64 ──────────────
+// Avec plusieurs centaines de Mo de photos, garder toutes les dataUrl base64 en RAM
+// faisait planter Safari sur iPhone dès l'ouverture (« Un problème récurrent est survenu »).
+// En mémoire, chaque photo n'est plus qu'une courte URL blob: (les octets sont gérés par
+// le navigateur hors du tas JavaScript). Le contenu réel reste en IndexedDB, en base64.
+function _versUrlAffichage(u){
+  if(typeof u!=='string' || !u.startsWith('data:')) return u;
+  try{
+    const i = u.indexOf(',');
+    const mime = (u.slice(5, i).split(';')[0]) || 'image/jpeg';
+    const bin = atob(u.slice(i+1)), n = bin.length, buf = new Uint8Array(n);
+    for(let k=0;k<n;k++) buf[k] = bin.charCodeAt(k);
+    return URL.createObjectURL(new Blob([buf], {type:mime}));
+  }catch(e){ return u; }
+}
+// Reconvertit une URL blob: en dataUrl base64 (pour l'enregistrer ou l'exporter)
+async function _enDataUrl(u){
+  if(typeof u!=='string' || !u.startsWith('blob:')) return u;
+  const b = await (await fetch(u)).blob();
+  return await new Promise((res, rej)=>{ const r = new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(r.error); r.readAsDataURL(b); });
+}
+
 async function idbSauverPhoto(arbreId, photoId, dataUrl){
+  dataUrl = await _enDataUrl(dataUrl);
+  if(typeof dataUrl==='string' && dataUrl.startsWith('blob:')) throw new Error('Photo illisible (blob)');
   return _idbAvecRetry(db => new Promise((resolve, reject)=>{
     const tx = db.transaction(IDB_STORE, 'readwrite');
     tx.objectStore(IDB_STORE).put({key: _photoKey(arbreId, photoId), dataUrl});
@@ -8026,7 +8050,7 @@ async function chargerPhotosDepuisIDBProgressif(){
   db.arbres.forEach(a=>(a.photos||[]).forEach(p=>cibles.set(_photoKey(a.id, p.id), p)));
   (db.pots||[]).forEach(pt=>(pt.photos||[]).forEach(ph=>cibles.set('pot_'+_photoKey(pt.id, ph.id), ph)));
   try{
-    await idbParcourirPhotos(r=>{ const p = cibles.get(r.key); if(p && r.dataUrl) p.dataUrl = r.dataUrl; });
+    await idbParcourirPhotos(r=>{ const p = cibles.get(r.key); if(p && r.dataUrl && !String(p.dataUrl||'').startsWith('blob:')) p.dataUrl = _versUrlAffichage(r.dataUrl); });
   } catch(e){
     console.error('Chargement des photos', e);
     afficherIndicateur('⚠️ Photos non chargées : '+(e.message||e)+' — rouvrez l\'app');
@@ -8156,7 +8180,7 @@ async function importerPhotosLots(input){
             aLocal.photos.push({...pLot});
             pLocal = aLocal.photos[aLocal.photos.length-1];
           }
-          pLocal.dataUrl = pLot.dataUrl;
+          pLocal.dataUrl = _versUrlAffichage(pLot.dataUrl);
           // Sauvegarder dans IndexedDB
           await idbSauverPhoto(aLot.id, pLot.id, pLot.dataUrl);
           total++;
@@ -8260,7 +8284,7 @@ async function repairerPhotos(){
       // Mettre à jour en RAM
       const [arbreId, photoId] = record.key.split('_');
       const a = db.arbres.find(x=>x.id===parseInt(arbreId));
-      if(a){ const p = (a.photos||[]).find(x=>x.id===photoId); if(p) p.dataUrl = corrected; }
+      if(a){ const p = (a.photos||[]).find(x=>x.id===photoId); if(p) p.dataUrl = _versUrlAffichage(corrected); }
       traite++;
       if(traite % 5 === 0) afficherIndicateur(`⏳ ${traite}/${toutes.length} photos traitées…`);
     } catch(e){ console.warn('Erreur photo', record.key, e); }
@@ -8444,6 +8468,7 @@ async function exporterIncremental(){
 
   for(let i=0; i<photosAExporter.length; i++){
     const item = photosAExporter[i];
+    try{ item.dataUrl = await _enDataUrl(item.dataUrl); }catch(_){ continue; }
     if((i+1) % 10 === 0) afficherIndicateur(`🔄 Compression ${i+1}/${photosAExporter.length}… (lot ${lotNum})`);
     let dataUrlCompresse;
     try{ dataUrlCompresse = await compresserPhoto(item.dataUrl, 800, 0.75); }
@@ -8642,7 +8667,7 @@ async function exporterAvecPhotos(){
     for(let i=0; i<db.arbres.length; i++){
       const a = db.arbres[i];
       const aOut = {...a, photos:(a.photos||[]).map(p=>({
-        ...p, dataUrl: idbMap[_photoKey(a.id,p.id)] || p.dataUrl || null
+        ...p, dataUrl: idbMap[_photoKey(a.id,p.id)] || (String(p.dataUrl||'').startsWith('data:') ? p.dataUrl : null)
       }))};
       await write((i>0?',':'')+JSON.stringify(aOut));
       if(i%5===0) afficherIndicateur(`⏳ ${i+1}/${db.arbres.length} arbres écrits…`);
@@ -8677,7 +8702,7 @@ async function exporterAvecPhotosBlob(){
   parts.push(JSON.stringify(header).slice(0,-1)+',"arbres":[');
   db.arbres.forEach((a,i)=>{
     const aOut = {...a, photos:(a.photos||[]).map(p=>({
-      ...p, dataUrl: idbMap[_photoKey(a.id,p.id)] || p.dataUrl || null
+      ...p, dataUrl: idbMap[_photoKey(a.id,p.id)] || (String(p.dataUrl||'').startsWith('data:') ? p.dataUrl : null)
     }))};
     parts.push((i>0?',':'')+JSON.stringify(aOut));
   });
@@ -8795,7 +8820,7 @@ async function _importerItemIncremental(item, diag){
     let p = pot.photos.find(x=>String(x.id)===String(item.photoId));
     if(!p){ p = {id:item.photoId, nom:item.photoNom||''}; pot.photos.push(p); diag.photosPotAjoutees++; }
     await idbSauverPhoto('pot_'+pot.id, p.id, item.dataUrl);
-    p.dataUrl = item.dataUrl;
+    p.dataUrl = _versUrlAffichage(item.dataUrl);
     return 'pot';
   }
   const a = db.arbres.find(x=>String(x.id)===String(item.arbreId));
@@ -8803,7 +8828,7 @@ async function _importerItemIncremental(item, diag){
   const p = (a.photos||[]).find(x=>String(x.id)===String(item.photoId));
   if(!p) return null;
   await idbSauverPhoto(a.id, p.id, item.dataUrl);
-  p.dataUrl = item.dataUrl;
+  p.dataUrl = _versUrlAffichage(item.dataUrl);
   return 'arbre';
 }
 function _nouveauDiagIncremental(){ return {potsIntrouvables:new Set(), photosPotAjoutees:0}; }
@@ -9199,7 +9224,7 @@ async function _fusionnerPots(pots){
           await idbSauverPhoto('pot_'+p.id, ph.id, ph.dataUrl);
           // Mettre à jour la dataUrl en mémoire pour l'affichage immédiat
           const phEnMemoire = (dejaPresent.photos||[]).find(x=>x.id===ph.id);
-          if(phEnMemoire) phEnMemoire.dataUrl = ph.dataUrl;
+          if(phEnMemoire) phEnMemoire.dataUrl = _versUrlAffichage(ph.dataUrl);
           else { if(!dejaPresent.photos) dejaPresent.photos=[]; dejaPresent.photos.push({...ph}); }
         }
       }
@@ -11365,7 +11390,7 @@ async function _syncMedias(cfg, tete, fichiers, refs){
         if(!voulues.has(it.k)) continue;
         await _mediaEcrire(it);
         locales.add(it.k);
-        const p = photosParCle.get(it.k); if(p) p.dataUrl = it.u;
+        const p = photosParCle.get(it.k); if(p) p.dataUrl = _versUrlAffichage(it.u);
         recus++;
       }
       paquet = null;
@@ -12322,7 +12347,7 @@ async function recompresserToutesPhotos(){
         await idbSauverPhoto(arbreId, photoId, compresse);
         // Mettre à jour le dataUrl en cache si présent
         const a = db.arbres.find(x=>x.id===arbreId);
-        if(a){ const p = (a.photos||[]).find(x=>x.id===photoId); if(p&&p.dataUrl) p.dataUrl=compresse; }
+        if(a){ const p = (a.photos||[]).find(x=>x.id===photoId); if(p&&p.dataUrl) p.dataUrl=_versUrlAffichage(compresse); }
         ok++;
       } else {
         skip++;
