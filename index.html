@@ -2350,8 +2350,19 @@ function renderGalerie(c){
   c.innerHTML=html;
 }
 
+// Les navigateurs récents (Safari iOS 13.4+, Chrome 81+) appliquent déjà eux-mêmes
+// l'orientation EXIF, à l'affichage ET quand l'image est dessinée sur un canvas.
+// La corriger une seconde fois tournait les photos iPhone d'un quart de tour à droite.
+function _navigateurOrienteExif(){
+  if(window._orientAuto===undefined){
+    try{ window._orientAuto = !!(window.CSS && CSS.supports && CSS.supports('image-orientation','from-image')); }
+    catch(_){ window._orientAuto = false; }
+  }
+  return window._orientAuto;
+}
 // Lit la valeur d'orientation EXIF depuis un dataUrl base64 JPEG
 function lireOrientationExifDataUrl(dataUrl){
+  if(_navigateurOrienteExif()) return 1;
   try{
     const base64=dataUrl.split(',')[1];
     if(!base64) return 1;
@@ -2452,7 +2463,7 @@ function showLightbox(){
   if(!lb){lb=document.createElement('div');lb.id='lightbox-overlay';lb.className='lightbox';document.body.appendChild(lb);}
   lb.style.display='flex';
   lb.innerHTML=`<button class="lb-close" onclick="closeLightbox()">×</button>
-    ${p.dataUrl?`<button class="lb-rotate" onclick="rotateLbPhoto()" title="Pivoter la photo de 90°">↻ Pivoter</button>`:''}
+    ${p.dataUrl?`<button class="lb-rotate" onclick="rotateLbPhoto(-1)" title="Pivoter de 90° vers la gauche">↺ Gauche</button><button class="lb-rotate" onclick="rotateLbPhoto(1)" title="Pivoter de 90° vers la droite" style="left:122px">↻ Droite</button>`:''}
     <div class="lightbox-inner">${p.dataUrl?`<img src="${p.dataUrl}" alt="${p.arbre}" onload="fixLightboxOrientation(this)">`:`<div class="lightbox-placeholder">${p.emoji}</div>`}</div>
     <div class="lightbox-caption">
       <strong style="font-size:15px">${p.emoji||''} ${p.arbre}</strong>
@@ -2471,7 +2482,7 @@ function moveLb(dir){lbIdx=Math.max(0,Math.min(lbPhotos.length-1,lbIdx+dir));sho
 function closeLightbox(){const lb=document.getElementById('lightbox-overlay');if(lb)lb.style.display='none';}
 
 // Pivote la photo courante de 90° dans la lightbox et sauvegarde dans IDB
-async function rotateLbPhoto(){
+async function rotateLbPhoto(sens=1){
   const p = lbPhotos[lbIdx];
   if(!p||!p.dataUrl) return;
   // Rotation 90° via canvas
@@ -2483,7 +2494,7 @@ async function rotateLbPhoto(){
       cv.height = img.naturalWidth;
       const ctx = cv.getContext('2d');
       ctx.translate(cv.width/2, cv.height/2);
-      ctx.rotate(Math.PI/2);
+      ctx.rotate(sens<0 ? -Math.PI/2 : Math.PI/2);
       ctx.drawImage(img, -img.naturalWidth/2, -img.naturalHeight/2);
       res(cv.toDataURL('image/jpeg', 0.85));
     };
@@ -8122,6 +8133,7 @@ async function chargerPhotosDepuisIDBProgressif(){
 // Évite les "bandes de couleur" causées par les photos de smartphone rotées
 
 function lireOrientationExif(dataUrl){
+  if(_navigateurOrienteExif()) return 1; // déjà appliquée par le navigateur au dessin sur canvas
   // Parse les premiers octets du JPEG pour trouver le tag EXIF orientation (0x0112)
   try{
     const b64 = dataUrl.split(',')[1];
