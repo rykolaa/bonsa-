@@ -88,10 +88,17 @@ body{font-family:var(--ff-body);background:var(--parchment);color:var(--ink);fon
      (bouton Enregistrer) hors de l'écran sur les longs formulaires. dvh suit
      la hauteur réellement visible ; 80vh reste une limite de secours. */
   .modal{max-height:80vh;max-height:80dvh}
-  .topbar{padding:0 12px;gap:8px;position:relative}
-  .logo-kanji{display:none}
-  .logo{font-size:16px}
-  .search-wrap{flex:1;max-width:none}
+  .topbar{position:relative}
+  /* Sur mobile, seul le kanji 幽 sert de logo : le nom complet prenait la place de la recherche. */
+  .logo{font-size:0;gap:0}
+  .logo-kanji{display:inline;font-size:22px}
+  /* La recherche se rétrécit (min-width:0) pour que ☁️ et ☰ restent toujours visibles,
+     quel que soit le niveau « Taille du texte ». */
+  .search-wrap{flex:1 1 0;min-width:0;max-width:none}
+  .search-wrap input{min-width:0;padding-left:30px}
+  .topbar>button{flex-shrink:0}
+  .topbar{gap:6px;padding:0 8px}
+  #btn-scan-top,#btn-sync-top{padding:0 2px!important}
   .nav-tabs,.topbar>.btn-add,.topbar>div:not(.search-wrap):not(.logo){display:none!important}
   .mobile-menu-btn{display:flex}
   /* Filtres (sidebar) escamotables en tiroir sur mobile */
