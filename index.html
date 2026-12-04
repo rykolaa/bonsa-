@@ -371,6 +371,22 @@ body{font-family:var(--ff-body);background:var(--parchment);color:var(--ink);fon
 .lb-btn:hover{background:rgba(255,255,255,.22)}
 .lb-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lb-rotate{position:absolute;top:18px;left:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:5px}
+@media(max-width:700px){
+  /* iPhone : avec le zoom d'affichage, les hauteurs en vh étaient agrandies par Safari
+     et la photo poussait légende et boutons ‹ › hors de l'écran. On cale tout sur la
+     hauteur réelle de l'overlay (flex), en tenant compte de l'encoche et de la barre du bas. */
+  .lightbox{justify-content:flex-start;gap:8px;
+    padding:calc(env(safe-area-inset-top,0px) + 52px) 8px calc(env(safe-area-inset-bottom,0px) + 10px)}
+  .lightbox-inner{flex:1 1 0;min-height:0;width:100%;max-width:100%;max-height:none}
+  .lightbox-inner img{max-width:100%;max-height:100%}
+  .lightbox-caption,.lightbox-nav{flex-shrink:0}
+  .lightbox-caption{font-size:12px;line-height:1.35}
+  .lb-btn{width:48px;height:48px;font-size:26px}
+  .lb-close{top:calc(env(safe-area-inset-top,0px) + 6px);right:10px}
+  .lb-rotate{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px}
+  .lb-rotate + .lb-rotate{left:104px!important}
+  .diaporama-img{max-width:100%;max-height:76%}
+}
 /* TRAVAUX TABLE */
 .trav-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .trav-search{flex:1;min-width:160px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--ff-body);font-size:13px;background:#fff;color:var(--ink);outline:none}
@@ -2522,6 +2538,13 @@ function showLightbox(){
       <button class="lb-btn" onclick="moveLb(1)" ${lbIdx===lbPhotos.length-1?'disabled style="opacity:.3"':''}>›</button>
     </div>`;
   lb.onclick=function(e){if(e.target===lb)closeLightbox();}
+  // Balayage gauche/droite au doigt pour passer d'une photo à l'autre
+  lb.ontouchstart=function(e){const t=e.touches[0];lb._tx=t.clientX;lb._ty=t.clientY;};
+  lb.ontouchend=function(e){
+    if(lb._tx==null) return;
+    const t=e.changedTouches[0], dx=t.clientX-lb._tx, dy=t.clientY-lb._ty; lb._tx=null;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) moveLb(dx<0?1:-1);
+  };
 }
 function moveLb(dir){lbIdx=Math.max(0,Math.min(lbPhotos.length-1,lbIdx+dir));showLightbox();}
 function closeLightbox(){const lb=document.getElementById('lightbox-overlay');if(lb)lb.style.display='none';}
