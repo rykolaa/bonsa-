@@ -3902,17 +3902,17 @@ function showArbreModal(a){
         <label id="f-prix-label">${(isEdit?labelValeurAcquisition(a.origine):labelValeurAcquisition('Achat'))||"Prix d'achat"} (CHF)</label>
         <input id="f-prix" type="number" value="${isEdit?a.prix||0:0}">
       </div>
-      <div class="fg"><label>Pépinière / Fournisseur</label><input id="f-pep" value="${isEdit?a.pepiniere||'':''}" placeholder="Nom et lieu"></div>
+      <div class="fg" id="f-pep-wrap" style="${_champOrigineVisible(isEdit?a.origine:'Achat','pep',isEdit?a.pepiniere:'')?'':'display:none'}"><label>Pépinière / Fournisseur</label><input id="f-pep" value="${isEdit?a.pepiniere||'':''}" placeholder="Nom et lieu"></div>
     </div>
     <div class="form-row" id="f-prix-recolte-wrap" style="${isEdit&&a.origine==='Yamadori'||(!isEdit&&'')?' ':'display:none'}">
       <div class="fg"><label>Prix de récolte (CHF) <span style="font-size:10px;color:var(--stone)">Yamadori</span></label><input id="f-prix-recolte" type="number" step="0.01" value="${isEdit?a.prix_recolte||0:0}"></div>
     </div>
-    <div class="form-row">
+    <div class="form-row" id="f-collecte-row" style="${_champOrigineVisible(isEdit?a.origine:'Achat','collecte',isEdit?(a.alt||a.gps):'')?'':'display:none'}">
       <div class="fg"><label>Altitude collecte (m)</label><input id="f-alt" value="${isEdit?a.alt||'':''}" placeholder="Pour yamadori"></div>
       <div class="fg"><label>GPS</label><input id="f-gps" value="${isEdit?a.gps||'':''}" placeholder="Ex: 46.12N 7.05E"></div>
     </div>
-    <div class="form-row">
-      <div class="fg"><label>Donnateur</label><input id="f-don" value="${isEdit?a.donnateur||'':''}" placeholder="Si origine Don"></div>
+    <div class="form-row" id="f-don-row" style="${_champOrigineVisible(isEdit?a.origine:'Achat','don',isEdit?a.donnateur:'')?'':'display:none'}">
+      <div class="fg"><label>Donateur</label><input id="f-don" value="${isEdit?a.donnateur||'':''}" placeholder="Nom de la personne"></div>
     </div>
     <div id="f-semis-row" class="form-row" style="display:${isEdit&&a.origine==='Semis'?'flex':'none'}">
       <div class="fg"><label>Provenance des semis</label><input id="f-semis-source" value="${isEdit?a.semis_source||'':''}" placeholder="Fournisseur, lieu de collecte…"></div>
@@ -5449,7 +5449,18 @@ function getTailleCategorie(a){
   return getHauteurInfo(a.hauteur)?.nom || null;
 }
 
+// Champs de provenance propres à chaque origine. Un champ déjà rempli reste toujours visible
+// (pour ne jamais masquer une donnée saisie), même si l'origine ne s'y prête plus.
+const CHAMPS_PAR_ORIGINE = { pep:['Achat'], collecte:['Yamadori'], don:['Don'] };
+function _champOrigineVisible(origine, champ, valeur){
+  return (CHAMPS_PAR_ORIGINE[champ]||[]).includes(origine) || !!(valeur && String(valeur).trim());
+}
 function majChampsOrigine(origine){
+  const _v = id => { const e=document.getElementById(id); return e ? e.value : ''; };
+  const _aff = (id, vis, mode) => { const e=document.getElementById(id); if(e) e.style.display = vis ? (mode||'') : 'none'; };
+  _aff('f-pep-wrap', _champOrigineVisible(origine,'pep',_v('f-pep')));
+  _aff('f-collecte-row', _champOrigineVisible(origine,'collecte',_v('f-alt')||_v('f-gps')), 'flex');
+  _aff('f-don-row', _champOrigineVisible(origine,'don',_v('f-don')), 'flex');
   document.getElementById('f-semis-row').style.display = origine==='Semis' ? 'flex' : 'none';
   document.getElementById('f-bouture-row').style.display = origine==='Bouture' ? 'flex' : 'none';
   document.getElementById('f-marcotte-row').style.display = origine==='Marcotte' ? 'flex' : 'none';
