@@ -3693,9 +3693,26 @@ function _sujetHtml(s, i){
     <button type="button" class="btn" style="padding:2px 6px;font-size:12px" title="Retirer" onclick="this.closest('.sujet-row').remove();_sujetsRenum()">✕</button>
   </div>`;
 }
+// Styles où plusieurs arbres / troncs partagent le pot : seuls ceux-là affichent l'encadré « Plusieurs arbres ».
+const STYLES_MULTI_ARBRES = ['Sokan','Sankan','Gokan','Nanakan','Kyukan','Kabudachi','Soju','Sambon','Gohon-yose','Nanahon-yose','Kyuhon-yose','Yose-ue','Ikadabuki','Netsuranari','Takan-kengai','Saikei'];
+function _styleMultiArbres(v){
+  if(v && typeof v==='object') v = v.fr||v.romaji||'';
+  if(!v) return false;
+  const st = STYLES.find(x=>x.fr===v||x.romaji===v||x.kanji===v);
+  return !!st && STYLES_MULTI_ARBRES.includes(st.romaji);
+}
+// Affiche l'encadré si le style choisi s'y prête, ou s'il contient déjà des arbres (jamais masquer des données saisies).
+function _sujetsMajVisibilite(){
+  const w = document.getElementById('f-sujets-wrap'); if(!w) return;
+  const sel = document.getElementById('f-style');
+  const coche = document.getElementById('f-sujets-on');
+  const n = document.querySelectorAll('#f-sujets-list .sujet-row').length;
+  w.style.display = (_styleMultiArbres(sel&&sel.value) || n || (coche&&coche.checked)) ? 'block' : 'none';
+}
 function _sujetsFormHtml(a){
   const sj = (a && a.sujets) || [];
-  return `<div id="f-sujets-wrap" style="margin:4px 0 12px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:#fbfaf7">
+  const _vis = sj.length || _styleMultiArbres(a && a.style);
+  return `<div id="f-sujets-wrap" style="display:${_vis?'block':'none'};margin:4px 0 12px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:#fbfaf7">
     <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--moss)">
       <input type="checkbox" id="f-sujets-on" ${sj.length?'checked':''} onchange="_sujetsToggle()"> 🌲 Plusieurs arbres dans ce pot (forêt, multitronc, radeau…)
     </label>
@@ -3987,6 +4004,7 @@ function supprimerSoinFormItem(idx){
 }
 
 function updateStylePreview(){
+  try{ _sujetsMajVisibilite(); }catch(_){}
   const sel = document.getElementById('f-style');
   const img = document.getElementById('f-style-img');
   if(!sel||!img) return;
