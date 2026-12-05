@@ -867,6 +867,20 @@ const EMPLACEMENTS = {
   'Table centrale': ['Table plein soleil','Table mi-ombre','Terre plein plein soleil'],
   'Autre':          ['Table plein soleil','Table mi-ombre','Terre plein plein soleil'],
 };
+// Lieux & emplacements personnalisables (db.emplacements = [{id, nom, positions:[…]}]) — vide = valeurs par défaut
+function getEmplacements(){
+  const l = db.emplacements;
+  if(!(Array.isArray(l) && l.length)) return EMPLACEMENTS;
+  const m = {};
+  l.forEach(e=>{ if(e && e.nom) m[e.nom] = (e.positions||[]).slice(); });
+  return m;
+}
+function getPositionsLieu(lieu){
+  const m = getEmplacements();
+  if(lieu && m[lieu]) return m[lieu];
+  // Aucun lieu (ou lieu inconnu) : toutes les positions connues
+  return [...new Set(Object.values(m).flat())];
+}
 // Types de travaux — dynamiques (db.travaux_types) avec fallback sur défauts
 const TAILLE_CATS = ['Keishitsuo','Shito','Mame','Shohin','Komono','Chūmono','Dai & Omono','Hachi-uye'];
 
@@ -1158,7 +1172,7 @@ function majLatinField(){
   }
 }
 
-let db = {arbres:[], pots:[], substrats:[], melanges:[], rempotages:[], engrais:[], produits:[], especes:[], especesSupprimees:[], arbres_sortis:[], cultivars:[], travaux_types:[], collections_pots:[], nextId:1, nextPotId:1, nextSubId:1, nextMelId:1, nextRempId:1, nextEngId:1, nextProdId:1};
+let db = {arbres:[], pots:[], substrats:[], melanges:[], rempotages:[], engrais:[], produits:[], especes:[], especesSupprimees:[], arbres_sortis:[], cultivars:[], travaux_types:[], emplacements:[], collections_pots:[], nextId:1, nextPotId:1, nextSubId:1, nextMelId:1, nextRempId:1, nextEngId:1, nextProdId:1};
 let state = {page:'collection', filter:'all', disp:'grid', selectedId:null, sort:'nom', acc:{affichage:false, completude:false, style:true, origine:false, espece:false, taille:false, ajout:false, alertes:false}};
 const etiqSel = new Set();
 
@@ -3880,13 +3894,13 @@ function showArbreModal(a){
     </div>
     <div class="form-row">
       <div class="fg"><label>Ø Nébari (cm)</label><input id="f-dn" type="number" step="0.5" value="${isEdit&&a.diam_nebari?a.diam_nebari:''}" placeholder="ex. 5"></div>
-      <div class="fg" style="flex-direction:column;gap:4px"><label>Localisation</label>
+      <div class="fg" style="flex-direction:column;gap:4px"><label style="display:flex;justify-content:space-between;align-items:center">Localisation <a href="#" onclick="event.preventDefault();ouvrirEditeurEmplacements()" style="font-size:11px;color:var(--moss);text-decoration:none">✏️ Gérer les lieux</a></label>
         <div style="display:flex;gap:6px">
           <select id="f-loc-lieu" onchange="updateSousEmpl()" style="flex:1">
-            ${(()=>{ const lieux=Object.keys(EMPLACEMENTS); const cur=isEdit?(a.localisation||''):''; const parts=cur.split(' · '); const curLieu=parts[0]||''; return '<option value="">\u2014 Lieu —</option>'+lieux.map(l=>'<option '+( curLieu===l?'selected':'')+'>'+l+'</option>').join('')+'<option value="'+(!lieux.includes(curLieu)&&curLieu?curLieu:'')+'" '+(!lieux.includes(curLieu)&&curLieu?'selected':'')+'>'+ (!lieux.includes(curLieu)&&curLieu?curLieu:'') +'</option>'; })()}
+            ${(()=>{ const lieux=Object.keys(getEmplacements()); const cur=isEdit?(a.localisation||''):''; const parts=cur.split(' · '); const curLieu=parts[0]||''; return '<option value="">\u2014 Lieu —</option>'+lieux.map(l=>'<option '+( curLieu===l?'selected':'')+'>'+esc(l)+'</option>').join('')+'<option value="'+(!lieux.includes(curLieu)&&curLieu?curLieu:'')+'" '+(!lieux.includes(curLieu)&&curLieu?'selected':'')+'>'+ (!lieux.includes(curLieu)&&curLieu?curLieu:'') +'</option>'; })()}
           </select>
           <select id="f-loc-pos" style="flex:1">
-            ${(()=>{ const cur=isEdit?(a.localisation||''):''; const parts=cur.split(' · '); const curLieu=parts[0]||''; const curPos=parts[1]||''; const opts=EMPLACEMENTS[curLieu]||['Table plein soleil','Table mi-ombre','Terre plein plein soleil']; return '<option value="">\u2014 Emplacement \u2014</option>'+opts.map(p=>'<option '+(curPos===p?'selected':'')+'>'+p+'</option>').join(''); })()}
+            ${(()=>{ const cur=isEdit?(a.localisation||''):''; const parts=cur.split(' · '); const curLieu=parts[0]||''; const curPos=parts[1]||''; const opts=getPositionsLieu(curLieu).slice(); if(curPos&&!opts.includes(curPos)) opts.push(curPos); return '<option value="">\u2014 Emplacement \u2014</option>'+opts.map(p=>'<option '+(curPos===p?'selected':'')+'>'+esc(p)+'</option>').join(''); })()}
           </select>
         </div>
       </div>
@@ -5609,8 +5623,8 @@ function updateSousEmpl(){
   const lieu = document.getElementById('f-loc-lieu')?.value||'';
   const sel  = document.getElementById('f-loc-pos');
   if(!sel) return;
-  const opts = EMPLACEMENTS[lieu]||['Table plein soleil','Table mi-ombre','Terre plein plein soleil'];
-  sel.innerHTML = '<option value="">— Emplacement —</option>'+opts.map(p=>`<option>${p}</option>`).join('');
+  const opts = getPositionsLieu(lieu);
+  sel.innerHTML = '<option value="">— Emplacement —</option>'+opts.map(p=>`<option>${esc(p)}</option>`).join('');
 }
 
 function openDetailLightbox(arbreId, idx){
@@ -5727,6 +5741,7 @@ function renderAtelier(c){
     {id:'ressources', label:'🧪 Ressources'},
     {id:'especes',    label:'🌿 Espèces'},
     {id:'travaux',    label:'✂️ Types de travaux'},
+    {id:'emplacements', label:'📍 Lieux & emplacements'},
     {id:'photos',     label:'📸 Photos'},
     {id:'depenses',   label:'💰 Dépenses'},
   ];
@@ -5737,6 +5752,7 @@ function renderAtelier(c){
   else if(tab==='ressources') renderRessources(c);
   else if(tab==='especes') renderEspeces(c);
   else if(tab==='travaux') renderTravauxTypes(c);
+  else if(tab==='emplacements'){ const d=document.createElement('div'); d.id='empl-atelier'; c.appendChild(d); renderEditeurEmplacements(d); }
   else if(tab==='photos') renderPhotosAtelier(c);
   else if(tab==='depenses') renderDepenses(c);
   else renderSubstrats(c);
@@ -6932,6 +6948,183 @@ function resetTravauxDefaut(){
   db.travaux_types = [];
   renderAtelier(document.getElementById('content')); autoSave();
   afficherIndicateur('↺ Types de travaux réinitialisés');
+}
+
+// ── LIEUX & EMPLACEMENTS ─────────────────────────────────────────────────────
+function _emplListe(){
+  if(!(Array.isArray(db.emplacements) && db.emplacements.length)){
+    db.emplacements = Object.entries(EMPLACEMENTS).map(([nom,pos],i)=>({id:'empl_def_'+i, nom, positions:pos.slice()}));
+  }
+  return db.emplacements;
+}
+function _emplNomValide(nom, interdits){
+  nom = (nom||'').trim().replace(/\s+/g,' ');
+  if(!nom){ alert('Le nom ne peut pas être vide.'); return null; }
+  if(nom.includes('·')){ alert('Le caractère « · » est réservé, choisissez un autre nom.'); return null; }
+  if(interdits.some(x=>x.toLowerCase()===nom.toLowerCase())){ alert('« '+nom+' » existe déjà.'); return null; }
+  return nom;
+}
+function _emplParse(loc){ const p=(loc||'').split(' · '); return {lieu:p[0]||'', pos:p[1]||''}; }
+function _emplCompter(lieu, pos){
+  return db.arbres.filter(a=>{ const x=_emplParse(a.localisation); return x.lieu===lieu && (pos===undefined || x.pos===pos); }).length;
+}
+function _emplApresModif(msg){
+  autoSave();
+  _emplRafraichir();
+  if(msg) afficherIndicateur(msg);
+}
+let _emplRenomme = null;   // dernier renommage, pour garder la sélection du formulaire ouvert
+function _emplRafraichir(){
+  const ov = document.getElementById('empl-overlay');
+  if(ov && ov.style.display==='flex') renderEditeurEmplacements(document.getElementById('empl-corps'));
+  const at = document.getElementById('empl-atelier');
+  if(at) renderEditeurEmplacements(at);
+  // Formulaire arbre ouvert : recharger les listes en gardant la sélection
+  const sl = document.getElementById('f-loc-lieu'), sp = document.getElementById('f-loc-pos');
+  if(sl && sp){
+    let vl = sl.value, vp = sp.value;
+    const r = _emplRenomme; _emplRenomme = null;
+    if(r && r.lieu && vl===r.lieu[0]) vl = r.lieu[1];
+    if(r && r.pos && vl===r.pos[0] && vp===r.pos[1]) vp = r.pos[2];
+    const lieux = Object.keys(getEmplacements());
+    sl.innerHTML = '<option value="">— Lieu —</option>'+lieux.map(l=>`<option ${l===vl?'selected':''}>${esc(l)}</option>`).join('')
+      + (vl && !lieux.includes(vl) ? `<option selected>${esc(vl)}</option>` : '');
+    const opts = getPositionsLieu(sl.value).slice(); if(vp && !opts.includes(vp)) opts.push(vp);
+    sp.innerHTML = '<option value="">— Emplacement —</option>'+opts.map(p=>`<option ${p===vp?'selected':''}>${esc(p)}</option>`).join('');
+  }
+}
+function renderEditeurEmplacements(c){
+  if(!c) return;
+  const perso = Array.isArray(db.emplacements) && db.emplacements.length;
+  const liste = perso ? db.emplacements : Object.entries(EMPLACEMENTS).map(([nom,pos],i)=>({id:'empl_def_'+i, nom, positions:pos}));
+  const inp = 'padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:#fff;min-width:0';
+  const mini = 'font-size:12px;padding:3px 8px';
+  let html = `
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+    <div style="font-size:13px;color:var(--stone)">Lieux (1<sup>re</sup> liste) et emplacements de chaque lieu (2<sup>e</sup> liste). Renommer met à jour les arbres concernés.</div>
+    <button class="btn" style="${mini}" onclick="emplReinitialiser()">↺ Valeurs par défaut</button>
+  </div>`;
+  liste.forEach((e,i)=>{
+    const nb = _emplCompter(e.nom);
+    html += `<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
+        <input value="${esc(e.nom)}" onchange="emplRenommerLieu(${i}, this.value, this)" style="${inp};flex:1;font-weight:600">
+        <span style="font-size:11px;color:var(--stone);white-space:nowrap">${nb} arbre${nb>1?'s':''}</span>
+        <button class="btn" style="${mini}" title="Monter" ${i===0?'disabled':''} onclick="emplDeplacerLieu(${i},-1)">↑</button>
+        <button class="btn" style="${mini}" title="Descendre" ${i===liste.length-1?'disabled':''} onclick="emplDeplacerLieu(${i},1)">↓</button>
+        <button class="btn" style="${mini};color:#b03030" title="Supprimer ce lieu" onclick="emplSupprimerLieu(${i})">✕</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">`;
+    (e.positions||[]).forEach((p,j)=>{
+      const np = _emplCompter(e.nom, p);
+      html += `<span style="display:inline-flex;align-items:center;gap:2px;background:var(--moss-light);border-radius:16px;padding:2px 4px 2px 2px">
+        <input value="${esc(p)}" onchange="emplRenommerPos(${i},${j},this.value,this)" title="${np} arbre${np>1?'s':''}" style="${inp};border:none;background:transparent;width:${Math.max(8,p.length+1)}ch;padding:3px 6px">
+        <button onclick="emplSupprimerPos(${i},${j})" title="Supprimer" style="border:none;background:none;cursor:pointer;color:var(--stone);font-size:13px;padding:0 4px">✕</button>
+      </span>`;
+    });
+    html += `<span style="display:inline-flex;gap:4px">
+        <input id="empl-newpos-${i}" placeholder="Nouvel emplacement" style="${inp};width:170px" onkeydown="if(event.key==='Enter')emplAjouterPos(${i})">
+        <button class="btn" style="${mini}" onclick="emplAjouterPos(${i})">＋</button>
+      </span>
+      </div></div>`;
+  });
+  html += `<div style="display:flex;gap:6px;margin-top:6px">
+    <input id="empl-newlieu" placeholder="Nouveau lieu (ex. Balcon, Rocaille…)" style="${inp};flex:1" onkeydown="if(event.key==='Enter')emplAjouterLieu()">
+    <button class="btn btn-primary" style="font-size:12px;padding:6px 12px" onclick="emplAjouterLieu()">＋ Ajouter le lieu</button>
+  </div>`;
+  c.innerHTML = html;
+}
+function emplAjouterLieu(){
+  const el = document.getElementById('empl-newlieu');
+  const l = _emplListe();
+  const nom = _emplNomValide(el?.value, l.map(e=>e.nom)); if(!nom) return;
+  l.push({id:'empl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), nom, positions:[]});
+  _emplApresModif('📍 Lieu « '+nom+' » ajouté');
+  setTimeout(()=>document.getElementById('empl-newpos-'+(l.length-1))?.focus(), 50);
+}
+function emplRenommerLieu(i, val, el){
+  const l = _emplListe(), e = l[i]; if(!e) return;
+  const ancien = e.nom;
+  const nom = _emplNomValide(val, l.filter((_,k)=>k!==i).map(x=>x.nom));
+  if(!nom){ if(el) el.value = ancien; return; }
+  if(nom===ancien) return;
+  e.nom = nom;
+  _emplRenomme = {lieu:[ancien, nom]};
+  let n = 0;
+  db.arbres.forEach(a=>{ const x=_emplParse(a.localisation); if(x.lieu===ancien){ a.localisation = x.pos ? nom+' · '+x.pos : nom; n++; } });
+  _emplApresModif('📍 Lieu renommé'+(n?' · '+n+' arbre'+(n>1?'s':'')+' mis à jour':''));
+}
+function emplSupprimerLieu(i){
+  const l = _emplListe(), e = l[i]; if(!e) return;
+  const nb = _emplCompter(e.nom);
+  if(!confirm('Supprimer le lieu « '+e.nom+' » et ses emplacements ?'+(nb?'\n\n'+nb+' arbre'+(nb>1?'s':'')+' y '+(nb>1?'sont':'est')+' rangé'+(nb>1?'s':'')+' : '+(nb>1?'ils gardent':'il garde')+' leur localisation actuelle.':''))) return;
+  l.splice(i,1);
+  _emplApresModif('📍 Lieu supprimé');
+}
+function emplDeplacerLieu(i, d){
+  const l = _emplListe(), j = i+d;
+  if(j<0 || j>=l.length) return;
+  [l[i], l[j]] = [l[j], l[i]];
+  _emplApresModif();
+}
+function emplAjouterPos(i){
+  const l = _emplListe(), e = l[i]; if(!e) return;
+  const el = document.getElementById('empl-newpos-'+i);
+  e.positions = e.positions || [];
+  const nom = _emplNomValide(el?.value, e.positions); if(!nom) return;
+  e.positions.push(nom);
+  _emplApresModif();
+  setTimeout(()=>document.getElementById('empl-newpos-'+i)?.focus(), 50);
+}
+function emplRenommerPos(i, j, val, el){
+  const l = _emplListe(), e = l[i]; if(!e || !e.positions) return;
+  const ancien = e.positions[j];
+  const nom = _emplNomValide(val, e.positions.filter((_,k)=>k!==j));
+  if(!nom){ if(el) el.value = ancien; return; }
+  if(nom===ancien) return;
+  e.positions[j] = nom;
+  _emplRenomme = {pos:[e.nom, ancien, nom]};
+  let n = 0;
+  db.arbres.forEach(a=>{ const x=_emplParse(a.localisation); if(x.lieu===e.nom && x.pos===ancien){ a.localisation = e.nom+' · '+nom; n++; } });
+  _emplApresModif('📍 Emplacement renommé'+(n?' · '+n+' arbre'+(n>1?'s':'')+' mis à jour':''));
+}
+function emplSupprimerPos(i, j){
+  const l = _emplListe(), e = l[i]; if(!e || !e.positions) return;
+  const p = e.positions[j], nb = _emplCompter(e.nom, p);
+  if(nb && !confirm('Supprimer « '+p+' » de « '+e.nom+' » ?\n\n'+nb+' arbre'+(nb>1?'s':'')+' y '+(nb>1?'sont':'est')+' rangé'+(nb>1?'s':'')+' : '+(nb>1?'ils gardent':'il garde')+' leur localisation actuelle.')) return;
+  e.positions.splice(j,1);
+  _emplApresModif();
+}
+function emplReinitialiser(){
+  if(!confirm('Revenir aux lieux et emplacements par défaut ?\n\nVos lieux personnalisés seront supprimés (les arbres gardent leur localisation actuelle).')) return;
+  db.emplacements = [];
+  _emplApresModif('↺ Lieux par défaut rétablis');
+}
+// Éditeur en surimpression (utilisable depuis le formulaire d'un arbre sans le fermer)
+function ouvrirEditeurEmplacements(){
+  let ov = document.getElementById('empl-overlay');
+  if(!ov){
+    ov = document.createElement('div');
+    ov.id = 'empl-overlay';
+    ov.className = 'modal-overlay';
+    ov.style.zIndex = '300';
+    ov.onclick = fermerEditeurEmplacements;
+    ov.innerHTML = `<div class="modal" onclick="event.stopPropagation()" style="max-width:640px;width:94vw;max-height:88vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border)">
+        <div style="font-family:var(--ff-display);font-size:18px">📍 Lieux & emplacements</div>
+        <button class="btn" onclick="fermerEditeurEmplacements()">✓ Terminé</button>
+      </div>
+      <div id="empl-corps" style="padding:16px 20px;overflow-y:auto;background:var(--bg,#f7f5ef)"></div>
+    </div>`;
+    document.body.appendChild(ov);
+  }
+  ov.style.display = 'flex';
+  renderEditeurEmplacements(document.getElementById('empl-corps'));
+}
+function fermerEditeurEmplacements(){
+  const ov = document.getElementById('empl-overlay');
+  if(ov) ov.style.display = 'none';
+  _emplRafraichir();
 }
 
 // ── CULTIVARS ──────────────────────────────────────────────────────────────────
@@ -8685,7 +8878,7 @@ async function exporterParLots(maxMB=30, exportMaxPx=800, exportQualite=0.80){
     nextRempId:db.nextRempId||1, nextEngId:db.nextEngId||1, nextProdId:db.nextProdId||1,
     pots:potsLeger, substrats:db.substrats||[], melanges:db.melanges||[],
     rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), cultivars:db.cultivars||[], travaux_types:db.travaux_types||[]
+    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
   };
   const headerBytes = JSON.stringify(headerBase).length;
 
@@ -8774,7 +8967,7 @@ function sauvegarderJSON(){
       pots:potsLeger, substrats:db.substrats||[], melanges:db.melanges||[],
       rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
       especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
-      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], arbres:arbresLeger,
+      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[], arbres:arbresLeger,
       _note:'Photos (arbres et pots) stockées dans IndexedDB du navigateur. Utilisez "Export photos" pour une sauvegarde complète.'
     });
     const blob = new Blob([payload], {type:'application/json'});
@@ -8830,7 +9023,7 @@ async function exporterAvecPhotos(){
       pots:db.pots||[], substrats:db.substrats||[], melanges:db.melanges||[],
       rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
       especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
-      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[]
+      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
     };
     await write(JSON.stringify(header).slice(0,-1) + ',"arbres":[');
 
@@ -8868,7 +9061,7 @@ async function exporterAvecPhotosBlob(){
     pots:db.pots||[], substrats:db.substrats||[], melanges:db.melanges||[],
     rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
     especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
-    cultivars:db.cultivars||[], travaux_types:db.travaux_types||[]
+    cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
   };
   parts.push(JSON.stringify(header).slice(0,-1)+',"arbres":[');
   db.arbres.forEach((a,i)=>{
@@ -8934,7 +9127,7 @@ async function sauvegarderLocal(){
       melanges:db.melanges||[], rempotages:db.rempotages||[],
       engrais:db.engrais||[], produits:db.produits||[],
       especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
-      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[],
+      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[],
       arbres:arbresLeger
     });
     localStorage.setItem(STORAGE_KEY, payload);
@@ -9223,7 +9416,7 @@ async function chargerLots(files){
       if(c.especes) db.especes=c.especes;
       if(c.especesSupprimees) db.especesSupprimees=c.especesSupprimees; db.arbres_sortis = Array.isArray(c.arbres_sortis) ? c.arbres_sortis : (db.arbres_sortis||[]); _dedoublonnerSortis();
       if(c.cultivars) db.cultivars=c.cultivars;
-      if(c.travaux_types) db.travaux_types=c.travaux_types;
+      if(c.travaux_types) db.travaux_types=c.travaux_types; if(Array.isArray(c.emplacements)) db.emplacements=c.emplacements;
       if(c.nextId) db.nextId=c.nextId;
       if(c.nextPotId) db.nextPotId=c.nextPotId;
       if(c.nextSubId) db.nextSubId=c.nextSubId;
@@ -9352,7 +9545,7 @@ async function _chargerCollection(collection, preserverPhotos=false){
   if(collection.especes) db.especes=collection.especes;
   if(collection.especesSupprimees) db.especesSupprimees=collection.especesSupprimees; db.arbres_sortis = Array.isArray(collection.arbres_sortis) ? collection.arbres_sortis : (db.arbres_sortis||[]); _dedoublonnerSortis();
   if(collection.cultivars) db.cultivars=collection.cultivars;
-  if(collection.travaux_types) db.travaux_types=collection.travaux_types;
+  if(collection.travaux_types) db.travaux_types=collection.travaux_types; if(Array.isArray(collection.emplacements)) db.emplacements=collection.emplacements;
   if(collection.nextPotId) db.nextPotId=collection.nextPotId;
   if(collection.nextSubId) db.nextSubId=collection.nextSubId;
   if(collection.nextMelId) db.nextMelId=collection.nextMelId;
@@ -9756,7 +9949,7 @@ async function syncAuDemarrage(){
       if(c.engrais) db.engrais=c.engrais;
       if(c.produits) db.produits=c.produits;
       if(c.especes) db.especes=c.especes;
-      if(c.travaux_types) db.travaux_types=c.travaux_types;
+      if(c.travaux_types) db.travaux_types=c.travaux_types; if(Array.isArray(c.emplacements)) db.emplacements=c.emplacements;
 
       // Réinjecter les photos existantes — NE PAS TOUCHER à IndexedDB
       db.arbres.forEach(a=>{
@@ -9774,7 +9967,7 @@ async function syncAuDemarrage(){
         nextId:db.nextId, arbres:db.arbres.map(a=>({...a,photos:(a.photos||[]).map(p=>({...p,dataUrl:null}))})),
         pots:db.pots||[], substrats:db.substrats||[], melanges:db.melanges||[],
         rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-        especes:db.especes||[], travaux_types:db.travaux_types||[]
+        especes:db.especes||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
       }));
       localStorage.setItem('sync_saved_at', gistDate.toLocaleString('fr-CH'));
       localStorage.setItem('sync_saved_at_iso', gistDate.toISOString());
@@ -9929,7 +10122,7 @@ async function initialiser(){
         if(collection.especes) db.especes = collection.especes;
         if(collection.especesSupprimees) db.especesSupprimees = collection.especesSupprimees; db.arbres_sortis = Array.isArray(collection.arbres_sortis) ? collection.arbres_sortis : (db.arbres_sortis||[]); _dedoublonnerSortis();
       if(collection.cultivars) db.cultivars = collection.cultivars;
-        if(collection.travaux_types) db.travaux_types = collection.travaux_types;
+        if(collection.travaux_types) db.travaux_types = collection.travaux_types; if(Array.isArray(collection.emplacements)) db.emplacements = collection.emplacements;
         if(collection.nextPotId) db.nextPotId = collection.nextPotId;
         if(collection.nextSubId) db.nextSubId = collection.nextSubId;
         if(collection.nextMelId) db.nextMelId = collection.nextMelId;
@@ -10038,7 +10231,7 @@ function masseModifier(champ){
   } else if(champ==='style'){
     inputHTML = `<select id="mv-val" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:14px">${STYLES.map(s=>`<option value="${s.fr}">${s.kanji} ${s.romaji} — ${s.fr}</option>`).join('')}</select>`;
   } else if(champ==='localisation'){
-    inputHTML = `<div style="display:flex;gap:6px"><select id="mv-loc-lieu" onchange="mvUpdatePos()" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px"><option value="">— Lieu —</option>${Object.keys(EMPLACEMENTS).map(l=>`<option>${l}</option>`).join('')}</select><select id="mv-loc-pos" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px"><option value="">— Emplacement —</option>${(EMPLACEMENTS[Object.keys(EMPLACEMENTS)[0]]||[]).map(p=>`<option>${p}</option>`).join('')}</select></div>`;
+    inputHTML = `<div style="display:flex;gap:6px"><select id="mv-loc-lieu" onchange="mvUpdatePos()" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px"><option value="">— Lieu —</option>${Object.keys(getEmplacements()).map(l=>`<option>${esc(l)}</option>`).join('')}</select><select id="mv-loc-pos" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px"><option value="">— Emplacement —</option>${getPositionsLieu('').map(p=>`<option>${esc(p)}</option>`).join('')}</select></div>`;
   } else {
     inputHTML = `<input id="mv-val" type="text" placeholder="Valeur" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:14px">`;
   }
@@ -10062,8 +10255,8 @@ function mvUpdatePos(){
   const lieu = document.getElementById('mv-loc-lieu')?.value||'';
   const sel  = document.getElementById('mv-loc-pos');
   if(!sel) return;
-  const opts = EMPLACEMENTS[lieu]||['Table plein soleil','Table mi-ombre','Terre plein plein soleil'];
-  sel.innerHTML = '<option value="">— Emplacement —</option>'+opts.map(p=>`<option>${p}</option>`).join('');
+  const opts = getPositionsLieu(lieu);
+  sel.innerHTML = '<option value="">— Emplacement —</option>'+opts.map(p=>`<option>${esc(p)}</option>`).join('');
 }
 
 function masseAppliquer(champ){
@@ -11478,7 +11671,7 @@ function _appliquerCollectionSync(c){
   (db.pots||[]).forEach(pt=>(pt.photos||[]).forEach(p=>{ if(p.dataUrl) urls.set(_photoKey('pot_'+pt.id,p.id), p.dataUrl); }));
   db.arbres = (c.arbres||[]).map(a=>({...a, photos:(a.photos||[]).map(p=>({...p, dataUrl: urls.get(_photoKey(a.id,p.id))||null}))}));
   db.pots = (c.pots||[]).map(pt=>({...pt, photos:(pt.photos||[]).map(p=>({...p, dataUrl: urls.get(_photoKey('pot_'+pt.id,p.id))||null}))}));
-  ['substrats','melanges','rempotages','engrais','produits','especes','especesSupprimees','arbres_sortis','cultivars','travaux_types']
+  ['substrats','melanges','rempotages','engrais','produits','especes','especesSupprimees','arbres_sortis','cultivars','travaux_types','emplacements']
     .forEach(k=>{ if(Array.isArray(c[k])) db[k] = c[k]; });
   _dedoublonnerSortis();
   ['nextId','nextPotId','nextSubId','nextMelId','nextRempId','nextEngId','nextProdId']
@@ -12283,7 +12476,7 @@ async function dropboxSauvegarder(){
       pots:db.pots||[], substrats:db.substrats||[], melanges:db.melanges||[],
       rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
       especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
-      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], arbres:arbresLeger,
+      cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[], arbres:arbresLeger,
       _note:'Synchronisation Dropbox — sans photos'
     });
     const resp = await fetch('https://content.dropboxapi.com/2/files/upload', {
@@ -12370,7 +12563,7 @@ function _buildSyncPayloadRaw(){
     pots:potsLeger, substrats:db.substrats||[], melanges:db.melanges||[],
     rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
     especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
-    cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], arbres:arbresLeger
+    cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[], arbres:arbresLeger
   };
   return raw;
 }
