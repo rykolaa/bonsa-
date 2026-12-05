@@ -7018,7 +7018,7 @@ function renderEditeurEmplacements(c){
     (e.positions||[]).forEach((p,j)=>{
       const np = _emplCompter(e.nom, p);
       html += `<span style="display:inline-flex;align-items:center;gap:2px;background:var(--moss-light);border-radius:16px;padding:2px 4px 2px 2px">
-        <input value="${esc(p)}" onchange="emplRenommerPos(${i},${j},this.value,this)" title="${np} arbre${np>1?'s':''}" style="${inp};border:none;background:transparent;width:${Math.max(8,p.length+1)}ch;padding:3px 6px">
+        <input value="${esc(p)}" onchange="emplRenommerPos(${i},${j},this.value,this)" title="${np} arbre${np>1?'s':''}" style="${inp};border:none;background:transparent;width:${Math.max(8,p.length+3)}ch;field-sizing:content;min-width:6ch;padding:3px 6px">
         <button onclick="emplSupprimerPos(${i},${j})" title="Supprimer" style="border:none;background:none;cursor:pointer;color:var(--stone);font-size:13px;padding:0 4px">✕</button>
       </span>`;
     });
