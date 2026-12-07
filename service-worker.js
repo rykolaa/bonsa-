@@ -10,7 +10,7 @@
 // Les données (collection, photos) restent dans localStorage/IndexedDB,
 // ce service worker ne touche à rien de tout ça.
 
-const CACHE_NAME = 'yugen-bonsai-shell-v3';
+const CACHE_NAME = 'yugen-bonsai-shell-v4';
 
 const CORE_ASSETS = [
   './',
