@@ -499,6 +499,81 @@ body:has(#detail-overlay[style*="flex"]) .sidebar-toggle-fab{display:none!import
   .flt{padding:8px 8px}
   .vtgl{width:36px;height:36px}
 }
+/* ── Projets de forêt ── */
+.fo-page{width:100%;max-width:1180px;margin:0 auto;padding-bottom:80px}
+.fo-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.fo-tete>.btn{flex-shrink:0}
+.fo-titre{font-family:var(--ff-display);font-size:28px;font-weight:500;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.fo-sous,.fo-aide{font-size:13px;color:var(--stone);line-height:1.5}
+.fo-aide{margin-bottom:12px}
+.fo-retour{border:none;background:none;padding:4px 0;color:var(--moss);font:500 13px var(--ff-body);cursor:pointer}
+.fo-bilan,.fo-actions,.fo-legende,.fo-puces,.fo-tags{display:flex;flex-wrap:wrap;gap:8px}
+.fo-bilan{margin-bottom:14px;font-size:13px}
+.fo-bilan span{padding:4px 10px;border-radius:14px;background:#fff}
+.fo-assemblee{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:12px;background:#e7eef5;border-radius:var(--radius);font-size:13px}
+.fo-assemblee span{flex:1;min-width:180px}
+.fo-onglets{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.fo-onglets button{border:none;background:none;padding:10px 14px;font:500 14px var(--ff-body);color:var(--stone);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.fo-onglets button.on{color:var(--moss);border-color:var(--moss)}
+.fo-actions{margin-bottom:12px}
+.fo-filtres{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--stone);margin-bottom:12px}
+.fo-filtres select{padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:#fff;font:13px var(--ff-body);color:var(--ink)}
+.fo-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.fo-carte{position:relative;display:flex;gap:12px;text-align:left;padding:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);font:13px var(--ff-body);color:var(--ink);cursor:pointer}
+.fo-carte:hover,.fo-projet:hover{border-color:var(--moss-mid)}
+.fo-photo{width:76px;height:92px;flex-shrink:0;border-radius:6px;background:var(--moss-light) center/cover;display:flex;align-items:center;justify-content:center;font-size:28px}
+.fo-num{position:absolute;top:14px;left:14px;min-width:22px;padding:2px 5px;text-align:center;border-radius:11px;background:rgba(26,26,24,.75);color:#fff;font-size:12px;font-weight:600}
+.fo-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fo-info b{font-weight:600;overflow-wrap:anywhere}
+.fo-info>span{color:var(--stone);font-size:12px}
+.fo-tags{gap:4px!important;margin-top:auto}
+.fo-tags i{font-style:normal;font-size:11px;padding:2px 7px;border-radius:9px;background:var(--stone-light);color:var(--ink)}
+.fo-projets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.fo-projet{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);font:13px var(--ff-body);color:var(--stone);cursor:pointer}
+.fo-projet b{font:500 20px var(--ff-display);color:var(--ink)}
+.fo-vide{padding:28px 16px;text-align:center;font-size:13px;line-height:1.6;color:var(--stone)}
+.fo-plan-grille{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.fo-bloc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px;font-size:13px}
+.fo-bloc-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.fo-bloc-t span{color:var(--stone);font-size:12px}
+.fo-bloc-t .btn{margin-left:auto;padding:5px 10px;font-size:12px}
+.fo-bloc svg{display:block;width:100%;height:auto;max-height:62vh;user-select:none;-webkit-user-select:none}
+.fo-plateau{fill:#ece5d6;stroke:#8a7a66;stroke-width:.5}
+.fo-facade{text-anchor:middle;fill:var(--stone);letter-spacing:.08em}
+.fo-pt{cursor:grab;touch-action:none}
+.fo-pt text{text-anchor:middle;font-weight:600;pointer-events:none}
+.fo-pt .t{stroke:#fff;stroke-width:.25}
+.fo-pt.sel .t{stroke:#1a1a18;stroke-width:.6}
+.fo-legende{gap:6px 14px;margin-top:8px;font-size:12px;color:var(--stone)}
+.fo-legende i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.fo-puces button{padding:8px 11px;border:1px solid var(--border);border-radius:18px;background:var(--cream);font:13px var(--ff-body);color:var(--ink);cursor:pointer}
+.fo-puces button:hover{border-color:var(--moss-mid)}
+.fo-assembler{width:100%;padding:12px;margin-bottom:8px}
+.fo-page .btn:disabled,.modal .btn:disabled{opacity:.5;cursor:default}
+.fo-cherche{width:100%;box-sizing:border-box;padding:9px 11px;margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);font:14px var(--ff-body)}
+.fo-fiche{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}
+.fo-fiche small{color:var(--stone);font-size:12px}
+.fo-saisie{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:6px;align-items:center;margin-bottom:6px;font-size:13px}
+.fo-saisie input,.fo-saisie select{width:100%;min-width:0;box-sizing:border-box;padding:7px 6px;border:1px solid var(--border);border-radius:6px;background:#fff;font:13px var(--ff-body);color:var(--ink)}
+.fo-saisie input:disabled{background:var(--stone-light)}
+.fo-saisie-t{font-size:11px;color:var(--stone)}
+.fo-galerie{display:flex;gap:8px;overflow-x:auto}
+.fo-galerie>div{position:relative;flex-shrink:0;margin-bottom:8px;font-size:12px;color:var(--stone)}
+.fo-galerie img{display:block;height:150px;border-radius:6px}
+.fo-galerie .btn{position:absolute;top:5px;right:5px;padding:3px 7px}
+.fo-ajout-photo{display:inline-block;margin-bottom:14px}
+.fo-ajout-photo input{position:absolute;width:1px;height:1px;opacity:0}
+.fo-alerte{padding:9px 12px;margin-bottom:10px;border-radius:var(--radius);background:var(--gold-light);font-size:13px}
+.fo-liste{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.55}
+.fo-liste li{margin-bottom:4px}
+.fo-lien{width:100%;margin:8px 0;text-align:left;background:var(--moss-light);color:var(--moss)}
+@media(max-width:900px){.fo-plan-grille{grid-template-columns:minmax(0,1fr)}}
+.fo-form .fg{min-width:0}
+.fo-form .fg input,.fo-form .fg select,.fo-form .fg textarea{width:100%;min-width:0;box-sizing:border-box}
+.fo-saisie input{appearance:textfield;-moz-appearance:textfield}
+.fo-saisie input::-webkit-inner-spin-button{display:none}
+@media(max-width:700px){.fo-saisie{grid-template-columns:44px repeat(3,minmax(0,1fr));padding-bottom:8px;border-bottom:1px solid var(--border)}.fo-saisie select{grid-column:2/-1}.fo-saisie-t span:last-child{display:none}.fo-onglets button{white-space:nowrap}
+.fo-titre{font-size:24px}.fo-saisie input,.fo-saisie select,.fo-cherche,.fo-page select{font-size:16px}}
 </style>
 <script>
 // LZString 1.5.0 - implémentation complète
@@ -565,6 +640,7 @@ var LZString=(function(){var f=String.fromCharCode;var keyStrBase64="ABCDEFGHIJK
     <button class="nav-tab" id="mob-tab-atelier" onclick="setPage('atelier');toggleMobileMenu()">🪴 Atelier</button>
     <button class="nav-tab" id="mob-tab-sante" onclick="setPage('sante');toggleMobileMenu()">🌡️ Santé</button>
     <button class="nav-tab" id="mob-tab-stats" onclick="setPage('stats');toggleMobileMenu()">📊 Statistiques</button>
+    <button class="nav-tab" id="mob-tab-foret" onclick="toggleMobileMenu();ouvrirForets()">🌲 Projets de forêt</button>
     <button class="nav-tab" onclick="toggleMobileMenu();ouvrirArbresSortis('')">🕯️ Arbres sortis</button>
     <hr style="border-color:rgba(255,255,255,.1);margin:4px 0">
     <button class="mob-btn" style="background:#2d5a27" onclick="toggleMobileMenu();ouvrirScanner()">📷 Scanner une étiquette</button>
@@ -653,6 +729,7 @@ var LZString=(function(){var f=String.fromCharCode;var keyStrBase64="ABCDEFGHIJK
       </div>
       <!-- Arbres sortis -->
       <div class="sidebar-section">
+        <button class="flt" id="btn-forets" onclick="ouvrirForets()" style="font-weight:500">🌲 Projets de forêt <span class="cnt" id="cnt-forets">0</span></button>
         <button class="flt" id="btn-sortis" onclick="ouvrirArbresSortis('')" style="font-weight:500">🕯️ Arbres sortis <span class="cnt" id="cnt-sortis">0</span></button>
       </div>
     </div>
@@ -1224,7 +1301,7 @@ function majLatinField(){
   }
 }
 
-let db = {arbres:[], pots:[], substrats:[], melanges:[], rempotages:[], engrais:[], produits:[], especes:[], especesSupprimees:[], arbres_sortis:[], cultivars:[], travaux_types:[], emplacements:[], collections_pots:[], nextId:1, nextPotId:1, nextSubId:1, nextMelId:1, nextRempId:1, nextEngId:1, nextProdId:1};
+let db = {arbres:[], pots:[], substrats:[], melanges:[], rempotages:[], engrais:[], produits:[], especes:[], especesSupprimees:[], arbres_sortis:[], forets:[], cultivars:[], travaux_types:[], emplacements:[], collections_pots:[], nextId:1, nextPotId:1, nextSubId:1, nextMelId:1, nextRempId:1, nextEngId:1, nextProdId:1};
 let state = {page:'collection', filter:'all', disp:'grid', selectedId:null, sort:'nom', acc:{affichage:false, completude:false, style:true, origine:false, espece:false, taille:false, ajout:false, alertes:false}};
 const etiqSel = new Set();
 
@@ -1412,6 +1489,7 @@ function updateSidebar(){
   const nbActifs = Object.values(F).filter(Boolean).length;
   document.getElementById('cnt-all').textContent = all.length;
   { const cs = document.getElementById('cnt-sortis'); if(cs) cs.textContent = (db.arbres_sortis||[]).length; }
+  { const cf = document.getElementById('cnt-forets'); if(cf) cf.textContent = _forets().length; }
   document.getElementById('flt-all')?.classList.toggle('active', nbActifs===0);
   const bAl = base('alerte');
   document.getElementById('cnt-urgent').textContent = (fltActif('alerte','urgent')?'✓ ':'') + bAl.filter(a=>_fltTest(a,'alerte','urgent')).length;
@@ -1669,6 +1747,7 @@ function render(){
   else if(state.page==='galerie') renderGalerie(c);
   else if(state.page==='atelier') renderAtelier(c);
   else if(state.page==='sante') renderSante(c);
+  else if(state.page==='foret') renderForets(c);
   else renderStats(c);
   updateEtiqFab();
   if(state.page==='collection') applyAcc();
@@ -3573,6 +3652,7 @@ function openDetail(id){
         <div class="info-block"><div class="info-block-label">Ø Houppier</div><div class="info-block-val">${a.diam_houppier} cm</div></div>
         <div class="info-block"><div class="info-block-label">Ø Nébari</div><div class="info-block-val">${a.diam_nebari} cm</div></div>
       </div>
+      ${_foretLienFicheHtml(a)}
       ${_sujetsFicheHtml(a)}
 
       <!-- Historique des mensurations -->
@@ -4524,7 +4604,8 @@ const SORTIE_MOTIFS = [
   {k:'donne',   ico:'🎁', lib:'Donné',                coul:'#5b7a9a', fond:'#e7eef5'},
   {k:'vendu',   ico:'💰', lib:'Vendu',                coul:'#b8860b', fond:'#f7f0dc'},
   {k:'vole',    ico:'🚨', lib:'Volé',                 coul:'#b42814', fond:'#f8e3df'},
-  {k:'demantele',ico:'✂️', lib:'Démantelé',           coul:'#2d6a5a', fond:'#e2f0ec'}
+  {k:'demantele',ico:'✂️', lib:'Démantelé',           coul:'#2d6a5a', fond:'#e2f0ec'},
+  {k:'foret',   ico:'🌲', lib:'Intégré à une forêt',  coul:'#2d5a27', fond:'#e8f0e6'}
 ];
 function _motifSortie(k){ return SORTIE_MOTIFS.find(m=>m.k===k) || {k, ico:'📦', lib:k||'Sorti', coul:'#6b6b5e', fond:'#efede8'}; }
 function _sortis(){ if(!Array.isArray(db.arbres_sortis)) db.arbres_sortis = []; return db.arbres_sortis; }
@@ -4607,7 +4688,7 @@ function _sortieChoisir(k, initial){
   // Pot : par défaut il reste si l'arbre est mort, il part sinon
   const radios = document.querySelectorAll('input[name="so-pot"]');
   if(radios.length){
-    const def = (k==='mort' || k==='maladie' || k==='demantele') ? 'reste' : 'part';
+    const def = (k==='mort' || k==='maladie' || k==='demantele' || k==='foret') ? 'reste' : 'part';
     radios.forEach(r=>{ r.checked = r.value===def; });
   }
 }
@@ -4709,7 +4790,12 @@ async function reintegrerArbre(id){
   const a = _sortis().find(x=>String(x.id)===String(id));
   if(!a) return;
   if(!confirm(`Réintégrer « ${a.nom} » dans la collection ?`)) return;
-  const s = a.sortie || {};
+  await _reintegrer(a);
+  closeModal(); render(); autoSave();
+  afficherIndicateur(`↩ « ${a.nom} » est de retour dans la collection`);
+}
+async function _reintegrer(a){
+  const id = a.id, s = a.sortie || {};
   db.arbres_sortis = _sortis().filter(x=>String(x.id)!==String(id));
   const retour = {...a}; delete retour.sortie;
   // Le pot récupéré (encore libre) reprend sa place
@@ -4721,8 +4807,6 @@ async function reintegrerArbre(id){
     try{ p.dataUrl = _versUrlAffichage(await idbLirePhoto(retour.id, p.id)) || null; }catch(_){ p.dataUrl = null; }
   }
   db.arbres.push(retour);
-  closeModal(); render(); autoSave();
-  afficherIndicateur(`↩ « ${a.nom} » est de retour dans la collection`);
 }
 
 function supprimerArbreSorti(id){
@@ -4748,6 +4832,514 @@ function _statsSortiesCard(){
       </div>
       <button class="btn" style="margin-top:10px;width:100%" onclick="ouvrirArbresSortis('')">🕯️ Voir les arbres sortis</button>
     </div>`;
+}
+
+// ── PROJETS DE FORÊT ──────────────────────────────────────────────────────────
+// db.forets = [{id, nom, espece, notes, cree, plateau:{forme,long,larg},
+//   candidats:[{id, num, arbre_id, nom, hauteur, diam_tronc, diam_nebari, contenant,
+//               recolte, lieu, etat, role, notes, photos:[{id,date}], x, y, plante_id}],
+//   assemblages:[{id, arbre_id, date, plateau}]}]
+// Un candidat rattaché à une fiche (arbre_id) lit ses mesures et sa photo dans cette fiche.
+// Photos propres à un candidat : IndexedDB, clé « foret_<candidat>_<photo> » (jamais d'image dans db.forets).
+// x,y = position sur le plateau en cm, origine en haut à gauche, façade en bas.
+const FORET_ETATS = [
+  {k:'reprise', ico:'🌱', lib:'En reprise', coul:'#7a5a08', fond:'#fdf6e3'},
+  {k:'pret',    ico:'✅', lib:'Prêt',       coul:'#2d5a27', fond:'#e8f0e6'},
+  {k:'ecarte',  ico:'↪️', lib:'Écarté',     coul:'#5b5b50', fond:'#ededea'},
+  {k:'mort',    ico:'🥀', lib:'Mort',       coul:'#8b4a2f', fond:'#f5ede8'},
+  {k:'plante',  ico:'🌲', lib:'Planté',     coul:'#185fa5', fond:'#e7eef5'}
+];
+const FORET_ROLES = [
+  {k:'maitre',    lib:'Arbre maître', coul:'#8b2f1f'},
+  {k:'second',    lib:'Second',       coul:'#b8730b'},
+  {k:'troisieme', lib:'Troisième',    coul:'#7a6a10'},
+  {k:'fond',      lib:'Arbre de fond',coul:'#3f6f8f'},
+  {k:'bordure',   lib:'Bordure',      coul:'#4a8a42'}
+];
+const FORET_CONTENANTS = ['Pot de culture individuel','Caisse commune','Pleine terre'];
+const FORET_FORMES = [['ovale','Ovale'],['rectangle','Rectangulaire'],['lauze','Lauze (contour libre)']];
+function _forets(){ if(!Array.isArray(db.forets)) db.forets = []; return db.forets; }
+function _foret(id){ return _forets().find(f=>String(f.id)===String(id===undefined?state.foretId:id)) || null; }
+function _foretId(p){ return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function _candidat(f, cid){ return ((f&&f.candidats)||[]).find(c=>String(c.id)===String(cid)) || null; }
+function _foretEtat(k){ return FORET_ETATS.find(e=>e.k===k) || FORET_ETATS[0]; }
+function _foretRole(k){ return FORET_ROLES.find(r=>r.k===k) || null; }
+function _arbreOuSorti(id){
+  if(id===undefined || id===null || id==='') return null;
+  return db.arbres.find(a=>_memeId(a.id,id)) || _sortis().find(a=>_memeId(a.id,id)) || null;
+}
+// Vue « à jour » d'un candidat : mesures de sa fiche si elle existe, sinon les siennes
+function _candVue(c){
+  const a = c.arbre_id!=null ? _arbreOuSorti(c.arbre_id) : null;
+  let etat = c.etat || 'reprise';
+  if(c.plante_id!=null) etat = 'plante';
+  else if(a && a.sortie) etat = (a.sortie.motif==='mort'||a.sortie.motif==='maladie') ? 'mort' : 'ecarte';
+  const s = a || c;
+  return {c, a, etat, num:c.num, nom:(a?a.nom:c.nom)||'', ref:a?(a.num||''):'',
+    hauteur:+s.hauteur||0, diam_tronc:+s.diam_tronc||0, diam_nebari:+s.diam_nebari||0};
+}
+function _candDisponible(v){ return v.etat==='reprise' || v.etat==='pret'; }
+function _candPlace(v){ return _candDisponible(v) && typeof v.c.x==='number' && typeof v.c.y==='number'; }
+function _foretVues(f){ return (f.candidats||[]).map(_candVue).sort((a,b)=>(a.num||0)-(b.num||0)); }
+function _foretNumSuivant(f){ return (f.candidats||[]).reduce((m,c)=>Math.max(m,+c.num||0),0)+1; }
+function _foretMesures(v){
+  return [v.hauteur?`H ${v.hauteur} cm`:'', v.diam_tronc?`Ø ${v.diam_tronc} cm`:'', v.diam_nebari?`nébari ${v.diam_nebari} cm`:''].filter(Boolean).join(' · ');
+}
+// Projet contenant un arbre de la collection (comme candidat, ou comme forêt assemblée)
+function _foretDeArbre(id){
+  return _forets().find(f=>(f.candidats||[]).some(c=>c.arbre_id!=null && _memeId(c.arbre_id,id)) || (f.assemblages||[]).some(x=>_memeId(x.arbre_id,id))) || null;
+}
+function _foretLienFicheHtml(a){
+  const f = _foretDeArbre(a.id); if(!f) return '';
+  const assemblee = (f.assemblages||[]).some(x=>_memeId(x.arbre_id,a.id));
+  return `<button class="btn fo-lien" onclick="closeDetail();ouvrirForet(${esc(_idJs(f.id))})">🌲 ${assemblee?'Assemblée depuis le projet':'Candidat du projet'} « ${esc(f.nom)} » →</button>`;
+}
+
+function ouvrirForets(){ state.page='foret'; state.foretId = _forets().length===1 ? _forets()[0].id : null; render(); syncMobileTabs(); allerEnHaut(); }
+function ouvrirForet(id){ state.page='foret'; state.foretId=id; state.foretTab='arbres'; state.foretSel=null; render(); syncMobileTabs(); allerEnHaut(); }
+function _foretOnglet(t){ state.foretTab=t; render(); }
+
+function renderForets(c){
+  const f = _foret();
+  if(!f){ state.foretId=null; _renderForetListe(c); return; }
+  _renderForetProjet(c, f);
+}
+function _renderForetListe(c){
+  const l = _forets();
+  c.innerHTML = `<div class="fo-page">
+    <div class="fo-tete"><div><h2 class="fo-titre">🌲 Projets de forêt</h2></div>
+      <button class="btn btn-primary" onclick="editerForet()">＋ Nouveau projet</button></div>
+    ${l.length ? `<div class="fo-projets">${l.map(f=>{ const v=_foretVues(f), n=k=>v.filter(x=>x.etat===k).length;
+      return `<button class="fo-projet" onclick="ouvrirForet(${esc(_idJs(f.id))})"><b>${esc(f.nom)}</b><span>${esc(f.espece||'')}</span>
+        <span>${v.length} arbre${v.length>1?'s':''} · ${n('pret')} prêt${n('pret')>1?'s':''} · ${v.filter(_candPlace).length} sur le plan${n('plante')?` · ${n('plante')} planté${n('plante')>1?'s':''}`:''}</span></button>`; }).join('')}</div>`
+    : `<div class="fo-vide"><b>Aucun projet pour l'instant</b><br>Un projet réunit les arbres destinés à une même forêt : vous les suivez un par un, vous composez le plan vu de dessus, puis vous les assemblez en une seule fiche.<br><br><button class="btn btn-primary" onclick="editerForet()">＋ Créer un projet</button></div>`}
+  </div>`;
+}
+function _renderForetProjet(c, f){
+  const vues = _foretVues(f), n = k => vues.filter(v=>v.etat===k).length;
+  const places = vues.filter(_candPlace), tab = state.foretTab||'arbres', fid = esc(_idJs(f.id));
+  c.innerHTML = `<div class="fo-page">
+    <div class="fo-tete">
+      <div style="min-width:0"><button class="fo-retour" onclick="state.foretId=null;render()">← Projets de forêt</button>
+        <h2 class="fo-titre">${esc(f.nom)}</h2>
+        <div class="fo-sous">${esc(f.espece||'')}${f.notes?`<br>${esc(f.notes)}`:''}</div></div>
+      <button class="btn" onclick="editerForet(${fid})">✏️ Modifier</button>
+    </div>
+    <div class="fo-bilan"><span><b>${vues.length}</b> arbre${vues.length>1?'s':''}</span>
+      ${FORET_ETATS.filter(e=>n(e.k)).map(e=>`<span style="background:${e.fond};color:${e.coul}">${e.ico} <b>${n(e.k)}</b> ${e.lib.toLowerCase()}${n(e.k)>1&&e.k!=='reprise'?'s':''}</span>`).join('')}
+      <span>📐 <b>${places.length}</b> sur le plan</span></div>
+    ${(f.assemblages||[]).map(x=>{ const a=_arbreOuSorti(x.arbre_id); const nb=(f.candidats||[]).filter(k=>_memeId(k.plante_id,x.arbre_id)&&k.plante_id!=null).length;
+      return `<div class="fo-assemblee">🌲 <span><b>${esc(a?a.nom:'Forêt (fiche supprimée)')}</b> — ${nb} arbres, assemblée le ${fmtDate(x.date)}</span>
+        ${a&&!a.sortie?`<button class="btn" onclick="openDetail(${esc(typeof a.id==='number'?String(a.id):_idJs(a.id))})">Ouvrir la fiche</button>`:''}
+        <button class="btn" onclick="annulerAssemblage(${fid},${esc(_idJs(x.id))})">Annuler l'assemblage</button></div>`; }).join('')}
+    <div class="fo-onglets"><button class="${tab==='arbres'?'on':''}" onclick="_foretOnglet('arbres')">Les arbres</button><button class="${tab==='plan'?'on':''}" onclick="_foretOnglet('plan')">Plan et silhouette</button></div>
+    <div id="fo-corps">${tab==='plan' ? _foretPlanHtml(f, vues) : _foretArbresHtml(f, vues)}</div>
+  </div>`;
+  if(tab==='plan') _foretPlanActiver(f); else _foretChargerPhotos();
+}
+
+// ── Liste des arbres du projet ──
+function _foretArbresHtml(f, vues){
+  const fid = esc(_idJs(f.id)), flt = state.foretFlt||'', tri = state.foretTri||'num';
+  let l = flt ? vues.filter(v=>v.etat===flt || v.c.contenant===flt) : vues.slice();
+  if(tri==='hauteur') l.sort((a,b)=>b.hauteur-a.hauteur); else if(tri==='tronc') l.sort((a,b)=>b.diam_tronc-a.diam_tronc);
+  const conts = [...new Set(vues.map(v=>v.c.contenant).filter(Boolean))];
+  const etats = FORET_ETATS.filter(e=>vues.some(v=>v.etat===e.k));
+  const dispo = vues.filter(_candDisponible).length, plantes = vues.some(v=>v.etat==='plante');
+  return `<div class="fo-actions">
+      <button class="btn btn-primary" onclick="foretRattacher(${fid})">🔗 Rattacher des fiches existantes</button>
+      <button class="btn btn-primary" onclick="foretAjouterLot(${fid})">＋ Ajouter des arbres</button>
+      ${vues.length?`<button class="btn" onclick="foretSaisieRapide(${fid})">📏 Saisir les mesures</button>`:''}
+      ${plantes&&dispo?`<button class="btn" onclick="foretRestants(${fid})">🌲 Nouveau projet avec les ${dispo} restants</button>`:''}
+    </div>
+    ${vues.length?`<div class="fo-filtres">
+      <label>Afficher <select onchange="state.foretFlt=this.value;render()"><option value="">Tous (${vues.length})</option>
+        ${etats.map(e=>`<option value="${e.k}" ${flt===e.k?'selected':''}>${e.lib}</option>`).join('')}${conts.map(k=>`<option value="${esc(k)}" ${flt===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+      <label>Trier par <select onchange="state.foretTri=this.value;render()">${[['num','numéro'],['hauteur','hauteur'],['tronc','Ø du tronc']].map(([k,t])=>`<option value="${k}" ${tri===k?'selected':''}>${t}</option>`).join('')}</select></label></div>`:''}
+    ${l.length?`<div class="fo-grille">${l.map(v=>{ const e=_foretEtat(v.etat), r=_foretRole(v.c.role);
+      return `<button class="fo-carte" onclick="editerCandidat(${fid},${esc(_idJs(v.c.id))})">
+        <span class="fo-photo" data-cand="${esc(v.c.id)}">${getEmoji(f.espece||'')}</span>
+        <span class="fo-num">${esc(String(v.num||'?'))}</span>
+        <span class="fo-info"><b>${esc(v.nom||'Arbre n° '+v.num)}</b>
+          <span>${_foretMesures(v)||'Mesures à saisir'}</span>
+          ${v.c.contenant?`<span>${esc(v.c.contenant)}</span>`:''}
+          <span class="fo-tags"><i style="background:${e.fond};color:${e.coul}">${e.ico} ${e.lib}</i>${r?`<i style="color:#fff;background:${r.coul}">${r.lib}</i>`:''}${v.a?`<i>🔗 ${esc(v.ref||'fiche')}</i>`:''}</span></span></button>`; }).join('')}</div>`
+    : `<div class="fo-vide">${vues.length?'Aucun arbre pour ce filtre.':"Commencez par rattacher les arbres qui ont déjà leur fiche, puis ajoutez les autres en une fois."}</div>`}`;
+}
+window._foretUrls = window._foretUrls || new Map();
+async function _foretUrlPhoto(proprio, pid){
+  const k = _photoKey(proprio, pid);
+  if(window._foretUrls.has(k)) return window._foretUrls.get(k);
+  const u = _versUrlAffichage(await idbLirePhoto(proprio, pid));
+  if(u) window._foretUrls.set(k, u);
+  return u;
+}
+async function _foretChargerPhotos(){
+  const f = _foret(); if(!f) return;
+  for(const el of document.querySelectorAll('.fo-photo[data-cand]')){
+    const c = _candidat(f, el.dataset.cand); if(!c) continue;
+    const a = c.arbre_id!=null ? _arbreOuSorti(c.arbre_id) : null;
+    let u = null;
+    try{
+      if((c.photos||[]).length) u = await _foretUrlPhoto('foret_'+c.id, c.photos[0].id);
+      if(!u && a){ const ph = (a.photos||[]).find(p=>p.id===a.cover_photo_id) || (a.photos||[])[0]; if(ph) u = ph.dataUrl || await _foretUrlPhoto(a.id, ph.id); }
+    }catch(_){}
+    if(u && el.isConnected){ el.style.backgroundImage = `url("${u}")`; el.textContent=''; }
+  }
+}
+
+// ── Fenêtres ──
+function _foretModal(titre, corps, pied){
+  document.getElementById('modal').innerHTML = `<div class="modal-head"><div class="modal-title">${titre}</div>
+    <button class="btn btn-icon" style="border:none;font-size:20px" onclick="closeModal()" aria-label="Fermer">×</button></div>
+    <div class="modal-body fo-form">${corps}</div><div class="modal-footer">${pied}</div>`;
+  document.getElementById('modal-overlay').style.display = 'flex';
+}
+const _foV = id => { const e=document.getElementById(id); return e ? e.value.trim() : ''; };
+const _foN = id => Math.max(0, parseFloat(_foV(id).replace(',','.'))||0);
+function _foOptions(l, val){ return l.map(([k,t])=>`<option value="${esc(k)}" ${k===(val||'')?'selected':''}>${esc(t)}</option>`).join(''); }
+function _foContenants(){ return `<datalist id="fo-contenants">${FORET_CONTENANTS.map(x=>`<option value="${x}">`).join('')}</datalist>`; }
+
+function editerForet(id){
+  const f = id!==undefined ? _foret(id) : null, p = (f&&f.plateau)||{forme:'ovale',long:60,larg:40};
+  const especes = [...new Set([...db.arbres.map(a=>a.espece), 'Hêtre commun'].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  _foretModal(f?'Modifier le projet':'Nouveau projet de forêt', `
+    <div class="form-row"><div class="fg"><label>Nom du projet *</label><input id="fo-nom" value="${esc(f?f.nom:'')}" placeholder="Ex. Forêt de hêtres"></div>
+      <div class="fg"><label>Espèce</label><input id="fo-espece" list="fo-especes" value="${esc(f?f.espece:'')}"><datalist id="fo-especes">${especes.map(e=>`<option value="${esc(e)}">`).join('')}</datalist></div></div>
+    <div class="form-section">Plateau envisagé (modifiable à tout moment)</div>
+    <div class="form-row"><div class="fg"><label>Forme</label><select id="fo-forme">${_foOptions(FORET_FORMES,p.forme)}</select></div>
+      <div class="fg"><label>Longueur (cm)</label><input id="fo-long" type="number" min="5" step="1" value="${p.long}"></div>
+      <div class="fg"><label>Profondeur (cm)</label><input id="fo-larg" type="number" min="5" step="1" value="${p.larg}"></div></div>
+    <div class="fg"><label>Notes</label><textarea id="fo-notes" rows="3">${esc(f?f.notes:'')}</textarea></div>`,
+    `${f?`<button class="btn btn-danger" style="margin-right:auto" onclick="supprimerForet(${esc(_idJs(f.id))})">🗑️ Supprimer</button>`:''}<button class="btn" onclick="closeModal()">Annuler</button>
+     <button class="btn btn-primary" onclick="enregistrerForet(${f?esc(_idJs(f.id)):''})">${f?'Enregistrer':'Créer le projet'}</button>`);
+}
+function enregistrerForet(id){
+  const nom = _foV('fo-nom'); if(!nom){ alert('Le nom est requis'); return; }
+  const plateau = {forme:_foV('fo-forme'), long:Math.max(5,_foN('fo-long')||60), larg:Math.max(5,_foN('fo-larg')||40)};
+  let f = id!==undefined ? _foret(id) : null;
+  if(!f){ f = {id:_foretId('f'), cree:_isoJour(new Date()), candidats:[], assemblages:[]}; _forets().push(f); }
+  Object.assign(f, {nom, espece:_foV('fo-espece'), notes:_foV('fo-notes'), plateau});
+  (f.candidats||[]).forEach(c=>{ if(typeof c.x==='number' && c.plante_id==null) [c.x,c.y] = _foretBorner(plateau, c.x, c.y); });
+  state.page='foret'; state.foretId=f.id; closeModal(); render();
+}
+async function supprimerForet(id){
+  const f = _foret(id); if(!f) return;
+  if(!confirm(`Supprimer le projet « ${f.nom} » ?\n\nLes ${(f.candidats||[]).length} arbres du projet, leurs notes et leurs photos propres au projet seront effacés. Les fiches de la collection ne sont pas touchées.`)) return;
+  db.forets = _forets().filter(x=>x!==f);
+  for(const c of (f.candidats||[])) for(const p of (c.photos||[])) try{ await idbSupprimerPhoto('foret_'+c.id, p.id); }catch(_){}
+  state.foretId=null; closeModal(); render();
+}
+
+function foretRattacher(id){
+  const f = _foret(id); if(!f) return;
+  const pris = new Set(); _forets().forEach(x=>(x.candidats||[]).forEach(c=>{ if(c.arbre_id!=null) pris.add(String(c.arbre_id)); }));
+  const libres = db.arbres.filter(a=>!pris.has(String(a.id)));
+  const meme = a => !!f.espece && _normEsp(a.espece)===_normEsp(f.espece);
+  libres.sort((a,b)=>(meme(b)-meme(a)) || String(a.num||'').localeCompare(String(b.num||''),'fr',{numeric:true}));
+  _foretModal('Rattacher des fiches existantes', `
+    <div class="fo-aide">Cochez les arbres destinés à cette forêt. Leur fiche reste dans la collection ; le projet lit ses mesures et ses photos.</div>
+    <input id="fo-cherche" placeholder="Rechercher un nom, un numéro, une espèce…" value="${esc(f.espece||'')}" oninput="_foretFiltrerFiches()" class="fo-cherche">
+    <div id="fo-fiches">${libres.map(a=>`<label class="fo-fiche" data-t="${esc(_normEsp([a.num,a.nom,a.espece].join(' ')))}"><input type="checkbox" value="${esc(String(a.id))}" onchange="_foretCompterFiches()"><span><b>${esc(a.nom||'')}</b> <small>${esc(a.num||'')} · ${esc(a.espece||'')}${a.hauteur?` · ${a.hauteur} cm`:''}</small></span></label>`).join('')}</div>
+    <div id="fo-aucune" class="fo-vide" style="display:none">Aucune fiche ne correspond. Effacez la recherche pour tout voir.</div>`,
+    `<button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary" id="fo-ok" onclick="validerRattachement(${esc(_idJs(f.id))})">Rattacher</button>`);
+  _foretFiltrerFiches(); _foretCompterFiches();
+}
+function _normEsp(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+function _foretFiltrerFiches(){
+  const mots = _normEsp(_foV('fo-cherche')).split(/\s+/).filter(Boolean); let n=0;
+  document.querySelectorAll('#fo-fiches .fo-fiche').forEach(l=>{ const ok = mots.every(m=>l.dataset.t.includes(m)) || l.querySelector('input').checked; l.style.display = ok?'':'none'; if(ok) n++; });
+  document.getElementById('fo-aucune').style.display = n?'none':'';
+}
+function _foretCompterFiches(){
+  const n = document.querySelectorAll('#fo-fiches input:checked').length, b = document.getElementById('fo-ok');
+  b.disabled = !n; b.textContent = n ? `Rattacher ${n} arbre${n>1?'s':''}` : 'Rattacher';
+}
+function validerRattachement(id){
+  const f = _foret(id); if(!f) return;
+  const ids = [...document.querySelectorAll('#fo-fiches input:checked')].map(x=>x.value);
+  let num = _foretNumSuivant(f);
+  ids.forEach(i=>{ const a = db.arbres.find(x=>_memeId(x.id,i)); if(!a) return;
+    f.candidats.push({id:_foretId('c'), num:num++, arbre_id:a.id, nom:a.nom||'', hauteur:a.hauteur||0, diam_tronc:a.diam_tronc||0, diam_nebari:a.diam_nebari||0,
+      contenant:'', recolte:a.date_acq||'', lieu:'', etat:'reprise', role:'', notes:'', photos:[], x:null, y:null, plante_id:null}); });
+  closeModal(); render(); afficherIndicateur(`✅ ${ids.length} arbre${ids.length>1?'s':''} rattaché${ids.length>1?'s':''}`);
+}
+
+function foretAjouterLot(id){
+  const f = _foret(id); if(!f) return;
+  _foretModal('Ajouter des arbres', `
+    <div class="fo-aide">Pour les arbres qui n'ont pas de fiche. Ils sont numérotés à la suite, à partir du n° ${_foretNumSuivant(f)}. Pour des contenants différents, ajoutez un lot par contenant.</div>
+    <div class="form-row"><div class="fg"><label>Nombre d'arbres</label><input id="fo-nb" type="number" min="1" max="200" value="1"></div>
+      <div class="fg"><label>Contenant</label><input id="fo-cont" list="fo-contenants" value="${FORET_CONTENANTS[0]}" onfocus="this.select()">${_foContenants()}</div></div>
+    <div class="form-row"><div class="fg"><label>Récolte</label><input id="fo-recolte" placeholder="Ex. printemps 2024"></div>
+      <div class="fg"><label>Lieu de récolte</label><input id="fo-lieu"></div></div>
+    <div class="fg"><label>État</label><select id="fo-etat">${_foOptions(FORET_ETATS.filter(e=>e.k==='reprise'||e.k==='pret').map(e=>[e.k,e.lib]),'reprise')}</select></div>`,
+    `<button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="validerLot(${esc(_idJs(f.id))})">Ajouter</button>`);
+}
+function validerLot(id){
+  const f = _foret(id); if(!f) return;
+  const nb = Math.min(200, Math.floor(_foN('fo-nb'))); if(!nb){ alert("Indiquez le nombre d'arbres."); return; }
+  let num = _foretNumSuivant(f);
+  const base = {contenant:_foV('fo-cont'), recolte:_foV('fo-recolte'), lieu:_foV('fo-lieu'), etat:_foV('fo-etat')};
+  for(let i=0;i<nb;i++) f.candidats.push({id:_foretId('c'), num:num++, arbre_id:null, nom:'', hauteur:0, diam_tronc:0, diam_nebari:0, ...base, role:'', notes:'', photos:[], x:null, y:null, plante_id:null});
+  closeModal(); render(); afficherIndicateur(`✅ ${nb} arbre${nb>1?'s':''} ajouté${nb>1?'s':''}`);
+}
+
+function foretSaisieRapide(id){
+  const f = _foret(id); if(!f) return;
+  const vues = _foretVues(f).filter(v=>v.etat!=='plante');
+  const champ = (v,k,lib) => `<input data-k="${k}" type="number" inputmode="decimal" min="0" step="0.1" value="${v[k]||''}" aria-label="${lib}, arbre ${v.num}" ${v.a?'disabled title="Mesure lue dans la fiche"':''}>`;
+  _foretModal('Saisir les mesures', `
+    ${vues.some(v=>v.a)?'<div class="fo-aide">Les lignes grisées 🔗 viennent des fiches : leurs mesures se modifient dans la fiche.</div>':''}
+    <div class="fo-saisie fo-saisie-t"><span>N°</span><span>Hauteur</span><span>Ø tronc</span><span>Ø nébari</span><span>État</span></div>
+    ${vues.map(v=>`<div class="fo-saisie" data-c="${esc(v.c.id)}"><b>${v.num}${v.a?' 🔗':''}</b>${champ(v,'hauteur','Hauteur en cm')}${champ(v,'diam_tronc','Ø tronc en cm')}${champ(v,'diam_nebari','Ø nébari en cm')}
+      <select data-k="etat" aria-label="État, arbre ${v.num}" ${v.a&&v.a.sortie?'disabled':''}>${_foOptions(FORET_ETATS.filter(e=>e.k!=='plante').map(e=>[e.k,e.lib]),v.etat)}</select></div>`).join('')}`,
+    `<button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="validerSaisieRapide(${esc(_idJs(f.id))})">Enregistrer</button>`);
+}
+function validerSaisieRapide(id){
+  const f = _foret(id); if(!f) return;
+  document.querySelectorAll('#modal .fo-saisie[data-c]').forEach(l=>{ const c = _candidat(f, l.dataset.c); if(!c) return;
+    l.querySelectorAll('[data-k]').forEach(i=>{ if(!i.disabled) c[i.dataset.k] = i.dataset.k==='etat' ? i.value : Math.max(0,parseFloat(i.value)||0); }); });
+  closeModal(); render();
+}
+
+function editerCandidat(id, cid){
+  const f = _foret(id), c = _candidat(f, cid); if(!c) return;
+  const v = _candVue(c), plante = v.etat==='plante', dis = v.a||plante ? 'disabled' : '';
+  const a = [esc(_idJs(f.id)), esc(_idJs(c.id))].join(',');
+  _foretModal(`Arbre n° ${c.num}${v.nom?' — '+esc(v.nom):''}`, `
+    ${v.a?`<div class="fo-aide">🔗 Relié à la fiche ${esc(v.ref)}. Le nom et les mesures se modifient dans la fiche.${v.a.sortie?' Cette fiche est dans « Arbres sortis ».':` <button class="btn" onclick="closeModal();openDetail(${esc(typeof v.a.id==='number'?String(v.a.id):_idJs(v.a.id))})">Ouvrir la fiche</button>`}</div>`:''}
+    <div id="fo-galerie" class="fo-galerie"></div>
+    <label class="btn fo-ajout-photo">📷 Ajouter des photos<input type="file" accept="image/*" multiple onchange="ajouterPhotosCandidat(${a},this)"></label>
+    <div class="form-row"><div class="fg"><label>N°</label><input id="fo-c-num" type="number" min="1" step="1" value="${c.num||''}" ${plante?'disabled':''}></div>
+      <div class="fg"><label>Nom ou repère</label><input id="fo-c-nom" value="${esc(v.nom)}" ${dis}></div></div>
+    <div class="form-row"><div class="fg"><label>État</label><select id="fo-c-etat" ${plante||(v.a&&v.a.sortie)?'disabled':''}>${_foOptions(FORET_ETATS.filter(e=>plante||e.k!=='plante').map(e=>[e.k,e.lib]),v.etat)}</select></div>
+      <div class="fg"><label>Rôle dans la forêt</label><select id="fo-c-role">${_foOptions([['','À définir'],...FORET_ROLES.map(r=>[r.k,r.lib])],c.role)}</select></div></div>
+    <div class="form-row"><div class="fg"><label>Hauteur (cm)</label><input id="fo-c-h" type="number" min="0" step="0.5" value="${v.hauteur||''}" ${dis}></div>
+      <div class="fg"><label>Ø tronc (cm)</label><input id="fo-c-dt" type="number" min="0" step="0.1" value="${v.diam_tronc||''}" ${dis}></div>
+      <div class="fg"><label>Ø nébari (cm)</label><input id="fo-c-dn" type="number" min="0" step="0.1" value="${v.diam_nebari||''}" ${dis}></div></div>
+    <div class="form-row"><div class="fg"><label>Contenant</label><input id="fo-c-cont" list="fo-contenants" value="${esc(c.contenant)}">${_foContenants()}</div>
+      <div class="fg"><label>Récolte</label><input id="fo-c-rec" value="${esc(c.recolte)}"></div><div class="fg"><label>Lieu</label><input id="fo-c-lieu" value="${esc(c.lieu)}"></div></div>
+    <div class="fg"><label>Notes (racines, mouvement, face…)</label><textarea id="fo-c-notes" rows="3">${esc(c.notes)}</textarea></div>`,
+    `${plante?'':`<button class="btn btn-danger" style="margin-right:auto" onclick="retirerCandidat(${a})">Retirer du projet</button>`}<button class="btn" onclick="closeModal();render()">Fermer</button>
+     <button class="btn btn-primary" onclick="enregistrerCandidat(${a})">Enregistrer</button>`);
+  _foretGalerie(f.id, c.id);
+}
+async function _foretGalerie(id, cid){
+  const c = _candidat(_foret(id), cid), g = document.getElementById('fo-galerie'); if(!c||!g) return;
+  const l = [];
+  for(const p of (c.photos||[])){ const u = await _foretUrlPhoto('foret_'+c.id, p.id);
+    l.push(`<div>${u?`<img src="${u}" alt="Photo du ${fmtDate(p.date)}">`:'<span>Photo pas encore reçue</span>'}<button class="btn" onclick="supprimerPhotoCandidat(${esc(_idJs(id))},${esc(_idJs(cid))},${esc(_idJs(p.id))})" aria-label="Supprimer la photo">🗑️</button><small>${fmtDate(p.date)}</small></div>`); }
+  if(g.isConnected) g.innerHTML = l.join('');
+}
+function _foretRoleUnique(f, c, role){
+  if(['maitre','second','troisieme'].includes(role)) (f.candidats||[]).forEach(x=>{ if(x!==c && x.role===role && x.plante_id==null) x.role=''; });
+  c.role = role;
+}
+function enregistrerCandidat(id, cid){
+  const f = _foret(id), c = _candidat(f, cid); if(!c) return;
+  const v = _candVue(c);
+  if(v.etat!=='plante'){ c.num = Math.floor(_foN('fo-c-num')) || c.num; if(!(v.a&&v.a.sortie)) c.etat = _foV('fo-c-etat'); }
+  if(!v.a && v.etat!=='plante') Object.assign(c, {nom:_foV('fo-c-nom'), hauteur:_foN('fo-c-h'), diam_tronc:_foN('fo-c-dt'), diam_nebari:_foN('fo-c-dn')});
+  _foretRoleUnique(f, c, _foV('fo-c-role'));
+  Object.assign(c, {contenant:_foV('fo-c-cont'), recolte:_foV('fo-c-rec'), lieu:_foV('fo-c-lieu'), notes:_foV('fo-c-notes')});
+  closeModal(); render();
+}
+async function retirerCandidat(id, cid){
+  const f = _foret(id), c = _candidat(f, cid); if(!c) return;
+  if(!confirm(`Retirer l'arbre n° ${c.num} du projet ?${c.arbre_id!=null?'\n\nSa fiche reste dans la collection.':'\n\nSes mesures, notes et photos seront effacées. Pour en garder la trace, choisissez plutôt l\'état « Écarté » ou « Mort ».'}`)) return;
+  f.candidats = f.candidats.filter(x=>x!==c);
+  for(const p of (c.photos||[])) try{ await idbSupprimerPhoto('foret_'+c.id, p.id); }catch(_){}
+  closeModal(); render();
+}
+async function ajouterPhotosCandidat(id, cid, input){
+  const fichiers = [...(input.files||[])]; input.value=''; if(!fichiers.length) return;
+  let ko = 0;
+  for(const file of fichiers){
+    try{
+      const brut = await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(r.error); r.readAsDataURL(file); });
+      const u = await compresserPhoto(brut, 1200, 0.80);
+      if(!/^data:image\/jpeg/i.test(u)) throw new Error('format');
+      const pid = _foretId('p');
+      await idbSauverPhoto('foret_'+cid, pid, u);
+      const c = _candidat(_foret(id), cid); if(!c) throw new Error('absent');
+      c.photos = c.photos||[]; c.photos.unshift({id:pid, date:(await _foretDatePhoto(file))});
+    }catch(e){ ko++; console.warn('Photo forêt', e); }
+  }
+  autoSave(); _foretGalerie(id, cid);
+  if(ko) alert(`⚠️ ${ko} photo(s) n'ont pas pu être enregistrées (format non lisible par ce navigateur, ou stockage plein).`);
+}
+async function _foretDatePhoto(file){
+  try{ const d = await lireDateExif(file); if(/^\d{4}-\d{2}-\d{2}/.test(d||'')) return d.slice(0,10); }catch(_){}
+  return _isoJour(new Date(file.lastModified||Date.now()));
+}
+async function supprimerPhotoCandidat(id, cid, pid){
+  if(!confirm('Supprimer cette photo ?')) return;
+  const c = _candidat(_foret(id), cid); if(!c) return;
+  c.photos = (c.photos||[]).filter(p=>p.id!==pid);
+  await idbSupprimerPhoto('foret_'+cid, pid);
+  autoSave(); _foretGalerie(id, cid);
+}
+function foretRestants(id){
+  const f = _foret(id); if(!f) return;
+  const reste = _foretVues(f).filter(_candDisponible).map(v=>v.c);
+  if(!confirm(`Déplacer les ${reste.length} arbres restants dans un nouveau projet ?`)) return;
+  reste.forEach(c=>{ c.x=null; c.y=null; c.role=''; });
+  f.candidats = f.candidats.filter(c=>!reste.includes(c));
+  const g = {id:_foretId('f'), nom:f.nom+' (suite)', espece:f.espece, notes:'', cree:_isoJour(new Date()), plateau:{...f.plateau}, candidats:reste, assemblages:[]};
+  _forets().push(g); ouvrirForet(g.id);
+}
+
+// ── Plan vu de dessus et silhouette de face ──
+function _foretBorner(p, x, y){
+  const m = 1; x = Math.min(p.long-m, Math.max(m, x)); y = Math.min(p.larg-m, Math.max(m, y));
+  if(p.forme!=='rectangle'){ const a=p.long/2, b=p.larg/2, dx=(x-a)/(a-m), dy=(y-b)/(b-m), d=Math.hypot(dx,dy); if(d>1){ x=a+dx/d*(a-m); y=b+dy/d*(b-m); } }
+  return [Math.round(x*10)/10, Math.round(y*10)/10];
+}
+function _foretContour(p){
+  const L=p.long, P=p.larg, at='class="fo-plateau"';
+  if(p.forme==='rectangle') return `<rect ${at} x="0" y="0" width="${L}" height="${P}" rx="${Math.min(L,P)*.04}"/>`;
+  if(p.forme==='lauze'){
+    const r=[1.03,1.1,1.02,1.12,1.04,1.09,1.02,1.08,1.03,1.11,1.05,1.07], pts=r.map((k,i)=>{ const t=i/r.length*2*Math.PI; return [L/2+L/2*k*Math.cos(t), P/2+P/2*k*Math.sin(t)]; });
+    const mi=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2], d0=mi(pts[pts.length-1],pts[0]);
+    return `<path ${at} d="M${d0.map(z=>z.toFixed(1))} ${pts.map((q,i)=>`Q${q.map(z=>z.toFixed(1))} ${mi(q,pts[(i+1)%pts.length]).map(z=>z.toFixed(1))}`).join(' ')}Z"/>`;
+  }
+  return `<ellipse ${at} cx="${L/2}" cy="${P/2}" rx="${L/2}" ry="${P/2}"/>`;
+}
+// Troncs dessinés 2× plus gros que nature : à l'échelle réelle, 1 cm serait invisible sur un téléphone.
+function _foretZoom(){ return window.innerWidth<700 ? 1.75 : 1; }   // numéros lisibles sur téléphone
+function _foretRayon(v, p){
+  // Téléphone : rond agrandi pour contenir son numéro, mais toujours plus gros si le tronc l'est
+  return _foretZoom()>1 ? p.long*.027 + (v.diam_tronc||1)*.55 : Math.max(p.long*.018, v.diam_tronc||1);
+}
+function _foretCoul(v){ const r=_foretRole(v.c.role); return r?r.coul:'#6b5b45'; }
+function _foretPlanHtml(f, vues){
+  const p=f.plateau, fid=esc(_idJs(f.id)), places=vues.filter(_candPlace), libres=vues.filter(v=>_candDisponible(v)&&!_candPlace(v)).sort((a,b)=>b.hauteur-a.hauteur);
+  const sel = places.find(v=>v.c.id===state.foretSel) || null, M=p.long*.06, bas=p.long*.09;
+  const sansMesure = places.filter(v=>!v.hauteur||!v.diam_tronc).length;
+  return `<div class="fo-plan-grille"><div>
+    <div class="fo-bloc"><div class="fo-bloc-t"><b>Vu de dessus</b><span>${esc((FORET_FORMES.find(x=>x[0]===p.forme)||['',''])[1])} ${p.long} × ${p.larg} cm</span><button class="btn" onclick="editerForet(${fid})">Changer de plateau</button></div>
+      <svg id="fo-svg" viewBox="${-M} ${-M} ${p.long+2*M} ${p.larg+M+bas}" role="img" aria-label="Plan de la forêt vu de dessus, ${places.length} arbres placés">
+        ${_foretContour(p)}
+        <text x="${p.long/2}" y="${p.larg+bas*.82}" class="fo-facade" font-size="${p.long*.03*Math.min(1.4,_foretZoom())}">▲ FAÇADE</text>
+        ${places.map(v=>{ const r=_foretRayon(v,p), z=_foretZoom(), dedans=z>1||r>p.long*.024;
+          return `<g class="fo-pt${sel&&sel.c===v.c?' sel':''}" data-c="${esc(v.c.id)}" transform="translate(${v.c.x} ${v.c.y})"><circle r="${Math.max(r*1.3,p.long*(z>1?.055:.04))}" fill="transparent"/><circle class="t" r="${r}" fill="${_foretCoul(v)}"/><text font-size="${p.long*(z>1?.042:.028)}" y="${dedans?p.long*(z>1?.015:.01):-r-p.long*.008}" fill="${dedans?'#fff':'#1a1a18'}">${v.num}</text></g>`; }).join('')}
+      </svg>
+      <div class="fo-legende">${FORET_ROLES.map(r=>`<span><i style="background:${r.coul}"></i>${r.lib}</span>`).join('')}<span><i style="background:#6b5b45"></i>À définir</span></div>
+      <div class="fo-aide" style="margin:8px 0 0">Faites glisser un rond pour déplacer l'arbre. ${_foretZoom()>1?'Plus le tronc est gros, plus le rond est grand.':'Troncs proportionnels, agrandis 2 fois.'}${sansMesure?` ${sansMesure} arbre${sansMesure>1?'s':''} sans hauteur ou sans Ø du tronc : taille indicative.`:''}</div></div>
+    <div class="fo-bloc"><div class="fo-bloc-t"><b>Silhouette de face</b><span>selon les hauteurs saisies</span></div><div id="fo-face">${_foretFaceSvg(f, places)}</div></div>
+  </div><div>
+    ${sel?`<div class="fo-bloc fo-selection"><div class="fo-bloc-t"><b>N° ${sel.num}${sel.nom?' — '+esc(sel.nom):''}</b></div><div>${_foretMesures(sel)||'Mesures à saisir'}</div>
+      <div class="fg" style="margin:10px 0"><label>Rôle</label><select onchange="foretRole(${fid},${esc(_idJs(sel.c.id))},this.value)">${_foOptions([['','À définir'],...FORET_ROLES.map(r=>[r.k,r.lib])],sel.c.role)}</select></div>
+      <div class="fo-actions" style="margin:0"><button class="btn" onclick="editerCandidat(${fid},${esc(_idJs(sel.c.id))})">Détails</button><button class="btn" onclick="foretEnlever(${fid},${esc(_idJs(sel.c.id))})">Retirer du plan</button></div></div>`:''}
+    <div class="fo-bloc"><div class="fo-bloc-t"><b>À placer (${libres.length})</b><span>du plus grand au plus petit</span></div>
+      <div class="fo-puces">${libres.map(v=>`<button onclick="foretPlacer(${fid},${esc(_idJs(v.c.id))})"><b>${v.num}</b> ${v.hauteur?v.hauteur+' cm':'—'}${v.etat==='reprise'?' 🌱':''}</button>`).join('')||`<span class="fo-aide">${places.length?'Tous les arbres disponibles sont placés.':'Ajoutez d\'abord des arbres au projet.'}</span>`}</div></div>
+    <button class="btn btn-primary fo-assembler" ${places.length<2?'disabled':''} onclick="foretAssembler(${fid})">🌲 Assembler la forêt${places.length?` (${places.length} arbres)`:''}</button>
+    <div class="fo-aide">${places.length<2?'Placez au moins deux arbres sur le plan.':'À faire le jour de la plantation : seuls les arbres placés sur le plan sont assemblés.'}</div>
+  </div></div>`;
+}
+function _foretFaceSvg(f, places){
+  if(!places.length) return '<div class="fo-vide">La silhouette apparaît dès que vous placez un arbre.</div>';
+  const p=f.plateau, H=Math.max(20,...places.map(v=>v.hauteur||10)), M=p.long*.06, top=p.long*.06;
+  return `<svg viewBox="${-M} ${-H-top} ${p.long+2*M} ${H+top+p.long*.07}" role="img" aria-label="Silhouette de la forêt vue de face">
+    ${places.slice().sort((a,b)=>a.c.y-b.c.y).map(v=>{ const h=v.hauteur||10, d=Math.max(p.long*.008, v.diam_tronc||1), prof=v.c.y/p.larg, o=(.45+.55*prof).toFixed(2);
+      const br=[.5,.62,.74,.86].map((t,i)=>{ const l=h*.17*(1.15-t)*1.6, s=i%2?1:-1; return `M0 ${-h*t}L${(s*l).toFixed(1)} ${(-h*t-l*.75).toFixed(1)}M0 ${-h*(t+.05)}L${(-s*l*.8).toFixed(1)} ${(-h*(t+.05)-l*.65).toFixed(1)}`; }).join('');
+      return `<g transform="translate(${v.c.x} 0)" opacity="${o}"><path d="M${-d/2} 0L${-d*.12} ${-h}L${d*.12} ${-h}L${d/2} 0Z" fill="${_foretCoul(v)}"/><path d="${br}" stroke="${_foretCoul(v)}" stroke-width="${Math.max(.15,d*.16)}" fill="none"/><text y="${-h-p.long*.01}" font-size="${p.long*.026*_foretZoom()}" text-anchor="middle">${v.num}</text></g>`; }).join('')}
+    <rect x="0" y="0" width="${p.long}" height="${p.long*.035}" rx="${p.long*.01}" fill="#8a7a66"/></svg>`;
+}
+function _foretPlanActiver(f){
+  const svg = document.getElementById('fo-svg'); if(!svg) return;
+  svg.querySelectorAll('.fo-pt').forEach(g=>g.addEventListener('pointerdown', ev=>{
+    if(ev.button>0) return;
+    ev.preventDefault();
+    const cid=g.dataset.c, fid=f.id, inv=svg.getScreenCTM().inverse();
+    const pos = e => new DOMPoint(e.clientX,e.clientY).matrixTransform(inv);
+    const c0=_candidat(f,cid), d0=pos(ev), x0=c0.x, y0=c0.y; let fin=[x0,y0], bouge=false;
+    try{ g.setPointerCapture(ev.pointerId); }catch(_){}
+    const mv = e=>{ const d=pos(e); if(!bouge && Math.hypot(e.clientX-ev.clientX,e.clientY-ev.clientY)<4) return; bouge=true;
+      fin=_foretBorner(f.plateau, x0+d.x-d0.x, y0+d.y-d0.y); g.setAttribute('transform',`translate(${fin[0]} ${fin[1]})`); };
+    const up = ()=>{ g.removeEventListener('pointermove',mv); g.removeEventListener('pointerup',up); g.removeEventListener('pointercancel',up);
+      // La synchro a pu remplacer db.forets pendant le geste : on relit par identifiant
+      const c=_candidat(_foret(fid),cid); if(c && bouge){ c.x=fin[0]; c.y=fin[1]; }
+      state.foretSel=cid; render(); };
+    g.addEventListener('pointermove',mv); g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
+  }));
+}
+function foretPlacer(id, cid){
+  const f=_foret(id), c=_candidat(f,cid); if(!c) return;
+  const p=f.plateau, pris=_foretVues(f).filter(_candPlace), ecart=p.long*.1; let mieux=null;
+  // Première place libre en spirale autour d'un point décentré (évite la symétrie)
+  for(let i=0;i<260;i++){ const t=i*2.4, r=Math.sqrt(i/260), q=_foretBorner(p, p.long*(.4+.56*r*Math.cos(t)), p.larg*(.52+.5*r*Math.sin(t)));
+    const d=Math.min(1e9,...pris.map(v=>Math.hypot(v.c.x-q[0],v.c.y-q[1]))); if(!mieux||d>mieux.d) mieux={q,d}; if(d>=ecart){ mieux={q,d}; break; } }
+  c.x=mieux.q[0]; c.y=mieux.q[1]; state.foretSel=c.id; render();
+}
+function foretEnlever(id, cid){ const c=_candidat(_foret(id),cid); if(c){ c.x=null; c.y=null; state.foretSel=null; render(); } }
+function foretRole(id, cid, role){ const f=_foret(id), c=_candidat(f,cid); if(c){ _foretRoleUnique(f,c,role); render(); } }
+
+// ── Assemblage : les arbres placés deviennent une seule fiche « Forêt » ──
+function _foretLibererPot(a, sortie){
+  const pot = _potActuelArbre(a.id); if(!pot) return;
+  sortie.pot='reste'; sortie.pot_id=pot.id; pot.statut='libre'; pot.arbre_id=null;
+}
+function foretAssembler(id){
+  const f=_foret(id); if(!f) return;
+  const l=_foretVues(f).filter(_candPlace), fiches=l.filter(v=>v.a), reprise=l.filter(v=>v.etat==='reprise'), sans=l.filter(v=>!v.hauteur).length;
+  if(l.length<2) return;
+  _foretModal('Assembler la forêt', `
+    <div class="form-row"><div class="fg"><label>Nom de la forêt *</label><input id="fo-a-nom" value="${esc(f.nom)}"></div>
+      <div class="fg"><label>Date de plantation</label><input id="fo-a-date" type="date" value="${_isoJour(new Date())}"></div></div>
+    ${reprise.length?`<div class="fo-alerte">🌱 ${reprise.length} arbre${reprise.length>1?'s sont encore marqués':' est encore marqué'} « En reprise » : n° ${reprise.map(v=>v.num).join(', ')}.</div>`:''}
+    ${sans?`<div class="fo-alerte">📏 ${sans} arbre${sans>1?'s':''} sans hauteur. Vous pourrez compléter dans la fiche de la forêt.</div>`:''}
+    <div><b>Ce qui va se passer</b><ul class="fo-liste"><li>Une fiche de style Forêt est créée dans la collection, avec les mesures des ${l.length} arbres.</li>
+      ${fiches.length?`<li>Les ${fiches.length} fiche${fiches.length>1?'s':''} individuelle${fiches.length>1?'s':''} rattachée${fiches.length>1?'s':''} passe${fiches.length>1?'nt':''} dans « Arbres sortis », motif « Intégré à une forêt ». Photos et historique sont gardés, les pots redeviennent libres.</li>`:''}
+      <li>Le projet reste consultable, et l'assemblage peut être annulé.</li></ul></div>`,
+    `<button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="validerAssemblage(${esc(_idJs(f.id))})">Assembler les ${l.length} arbres</button>`);
+}
+function validerAssemblage(id){
+  const f=_foret(id); if(!f) return;
+  const nom=_foV('fo-a-nom'), date=_foV('fo-a-date'); if(!nom||!date){ alert('Le nom et la date sont requis.'); return; }
+  const ordre=['maitre','second','troisieme','fond','bordure',''];
+  const l=_foretVues(f).filter(_candPlace).sort((a,b)=>ordre.indexOf(a.c.role||'')-ordre.indexOf(b.c.role||'')||b.hauteur-a.hauteur);
+  if(l.length<2) return;
+  const sujets=l.map(v=>({id:'sj_'+v.c.id, nom:`N° ${v.num}${v.c.role?' · '+_foretRole(v.c.role).lib:''}`, hauteur:v.hauteur, diam_tronc:v.diam_tronc, diam_nebari:v.diam_nebari}));
+  const max=k=>Math.max(0,...l.map(v=>v[k])), somme=k=>l.reduce((s,v)=>s+(v.a?(+v.a[k]||0):0),0);
+  const num=`YUG-${String([...db.arbres,..._sortis()].reduce((m,x)=>Math.max(m,parseInt(String(x.num||'').replace(/\D/g,''))||0),0)+1).padStart(3,'0')}`;
+  const style=STYLES.find(s=>s.romaji==='Yose-ue');
+  const a={id:_prochainId(db.arbres,'nextId'), num, nom, espece:f.espece||(l.find(v=>v.a)||{a:{}}).a.espece||'', nom_latin:'', cultivar:'', style:style?style.fr:'Forêt', stade:STADES[1],
+    hauteur:max('hauteur'), diam_tronc:max('diam_tronc'), diam_houppier:0, diam_nebari:max('diam_nebari'), localisation:'', origine:'Yamadori', date_acq:date,
+    prix:somme('prix'), prix_recolte:somme('prix_recolte'), pepiniere:'', alt:'', gps:'', donnateur:'', semis_source:'', bouture_source:'', marcotte_source:'',
+    sante:85, type_soin:'', prochain_soin:'', soins_planifies:[], notes:f.notes||'', sujets, foret_id:f.id, date_ajout:_isoJour(new Date()),
+    travaux:[{date, type:'Observation', desc:`Assemblage de la forêt : ${l.length} arbres (n° ${l.map(v=>v.num).join(', ')}).`, cout:0}], photos:[], sante_obs:[], valuations:[], mesures:[]};
+  if(a.hauteur||a.diam_tronc||a.diam_nebari) a.mesures.push({date, hauteur:a.hauteur, diam_tronc:a.diam_tronc, diam_houppier:0, diam_nebari:a.diam_nebari, sujets:_sujetsSnap(sujets)});
+  l.forEach(v=>{ const c=v.c;
+    // Copie des dernières mesures : le projet reste lisible même si la fiche est supprimée un jour
+    Object.assign(c, {nom:v.nom, hauteur:v.hauteur, diam_tronc:v.diam_tronc, diam_nebari:v.diam_nebari, plante_id:a.id});
+    if(v.a && !v.a.sortie){
+      const sortie={motif:'foret', date, destinataire:'', prix:null, notes:`${num} — ${nom}`, le:new Date().toISOString()};
+      _foretLibererPot(v.a, sortie);
+      _sortis().push({...v.a, photos:(v.a.photos||[]).map(p=>({...p,dataUrl:null})), sortie});
+      db.arbres=db.arbres.filter(x=>x!==v.a);
+      try{ etiqSel.delete(v.a.id); }catch(_){}
+    } });
+  db.arbres.push(a);
+  f.assemblages=f.assemblages||[]; f.assemblages.push({id:_foretId('a'), arbre_id:a.id, date, plateau:{...f.plateau}});
+  state.foretSel=null; state.foretTab='arbres'; closeModal(); render(); allerEnHaut();
+  afficherIndicateur(`🌲 « ${nom} » est dans la collection (${num})`);
+}
+async function annulerAssemblage(id, asmId){
+  const f=_foret(id), x=f&&(f.assemblages||[]).find(k=>k.id===asmId); if(!x) return;
+  const a=_arbreOuSorti(x.arbre_id);
+  const utilise = a && (a.sortie || (a.photos||[]).length || (a.documents||[]).length || (a.travaux||[]).length>1 || (a.sante_obs||[]).length || (a.soins_planifies||[]).length || (db.rempotages||[]).some(r=>_memeId(r.arbre_id,a.id)));
+  if(utilise){ alert(`La fiche « ${a.nom} » contient déjà des photos, des travaux ou d'autres données${a.sortie?', ou elle est sortie de la collection':''}. L'annulation les effacerait : elle est donc bloquée.`); return; }
+  if(!confirm(`Annuler l'assemblage${a?` de « ${a.nom} »`:''} ?\n\nLa fiche de la forêt est supprimée, les fiches individuelles reviennent dans la collection et les arbres reprennent leur place sur le plan.`)) return;
+  if(a) db.arbres=db.arbres.filter(k=>!_memeId(k.id,a.id));
+  for(const c of f.candidats){ if(c.plante_id==null || !_memeId(c.plante_id,x.arbre_id)) continue;
+    c.plante_id=null;
+    const s=c.arbre_id!=null && _sortis().find(k=>_memeId(k.id,c.arbre_id) && k.sortie && k.sortie.motif==='foret');
+    if(s) await _reintegrer(s);
+  }
+  f.assemblages=f.assemblages.filter(k=>k!==x);
+  render(); afficherIndicateur('↩ Assemblage annulé');
 }
 
 function scoreCompletudeArbre(a){
@@ -5559,7 +6151,7 @@ function toggleMobileMenu(){
   syncMobileTabs();
 }
 function syncMobileTabs(){
-  ['collection','travaux','galerie','atelier','sante','stats'].forEach(p=>{
+  ['collection','travaux','galerie','atelier','sante','stats','foret'].forEach(p=>{
     const el=document.getElementById('mob-tab-'+p);
     if(el) el.classList.toggle('active', state.page===p);
   });
@@ -8744,7 +9336,7 @@ function dbToCleanObj(){
     produits: db.produits||[],
     especes: db.especes||[],
     especesSupprimees: db.especesSupprimees||[],
-    arbres_sortis: _sortisLeger(),
+    arbres_sortis: _sortisLeger(), forets: _forets(),
     cultivars: db.cultivars||[]
   };
 }
@@ -8930,7 +9522,7 @@ async function exporterParLots(maxMB=30, exportMaxPx=800, exportQualite=0.80){
     nextRempId:db.nextRempId||1, nextEngId:db.nextEngId||1, nextProdId:db.nextProdId||1,
     pots:potsLeger, substrats:db.substrats||[], melanges:db.melanges||[],
     rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
+    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), forets:_forets(), cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
   };
   const headerBytes = JSON.stringify(headerBase).length;
 
@@ -9018,7 +9610,7 @@ function sauvegarderJSON(){
       nextRempId:db.nextRempId||1, nextEngId:db.nextEngId||1, nextProdId:db.nextProdId||1,
       pots:potsLeger, substrats:db.substrats||[], melanges:db.melanges||[],
       rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
+      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), forets:_forets(),
       cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[], arbres:arbresLeger,
       _note:'Photos (arbres et pots) stockées dans IndexedDB du navigateur. Utilisez "Export photos" pour une sauvegarde complète.'
     });
@@ -9074,7 +9666,7 @@ async function exporterAvecPhotos(){
       nextRempId:db.nextRempId||1, nextEngId:db.nextEngId||1, nextProdId:db.nextProdId||1,
       pots:db.pots||[], substrats:db.substrats||[], melanges:db.melanges||[],
       rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
+      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), forets:_forets(),
       cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
     };
     await write(JSON.stringify(header).slice(0,-1) + ',"arbres":[');
@@ -9112,7 +9704,7 @@ async function exporterAvecPhotosBlob(){
     nextRempId:db.nextRempId||1, nextEngId:db.nextEngId||1, nextProdId:db.nextProdId||1,
     pots:db.pots||[], substrats:db.substrats||[], melanges:db.melanges||[],
     rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
+    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), forets:_forets(),
     cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[]
   };
   parts.push(JSON.stringify(header).slice(0,-1)+',"arbres":[');
@@ -9178,7 +9770,7 @@ async function sauvegarderLocal(){
       pots:potsLeger, substrats:db.substrats||[],
       melanges:db.melanges||[], rempotages:db.rempotages||[],
       engrais:db.engrais||[], produits:db.produits||[],
-      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
+      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), forets:_forets(),
       cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[],
       arbres:arbresLeger
     });
@@ -9466,7 +10058,7 @@ async function chargerLots(files){
       if(c.engrais) db.engrais=c.engrais;
       if(c.produits) db.produits=c.produits;
       if(c.especes) db.especes=c.especes;
-      if(c.especesSupprimees) db.especesSupprimees=c.especesSupprimees; db.arbres_sortis = Array.isArray(c.arbres_sortis) ? c.arbres_sortis : (db.arbres_sortis||[]); _dedoublonnerSortis();
+      if(c.especesSupprimees) db.especesSupprimees=c.especesSupprimees; db.arbres_sortis = Array.isArray(c.arbres_sortis) ? c.arbres_sortis : (db.arbres_sortis||[]); if(Array.isArray(c.forets)) db.forets = c.forets; _dedoublonnerSortis();
       if(c.cultivars) db.cultivars=c.cultivars;
       if(c.travaux_types) db.travaux_types=c.travaux_types; if(Array.isArray(c.emplacements)) db.emplacements=c.emplacements;
       if(c.nextId) db.nextId=c.nextId;
@@ -9595,7 +10187,7 @@ async function _chargerCollection(collection, preserverPhotos=false){
   if(collection.engrais) db.engrais=collection.engrais;
   if(collection.produits) db.produits=collection.produits;
   if(collection.especes) db.especes=collection.especes;
-  if(collection.especesSupprimees) db.especesSupprimees=collection.especesSupprimees; db.arbres_sortis = Array.isArray(collection.arbres_sortis) ? collection.arbres_sortis : (db.arbres_sortis||[]); _dedoublonnerSortis();
+  if(collection.especesSupprimees) db.especesSupprimees=collection.especesSupprimees; db.arbres_sortis = Array.isArray(collection.arbres_sortis) ? collection.arbres_sortis : (db.arbres_sortis||[]); if(Array.isArray(collection.forets)) db.forets = collection.forets; _dedoublonnerSortis();
   if(collection.cultivars) db.cultivars=collection.cultivars;
   if(collection.travaux_types) db.travaux_types=collection.travaux_types; if(Array.isArray(collection.emplacements)) db.emplacements=collection.emplacements;
   if(collection.nextPotId) db.nextPotId=collection.nextPotId;
@@ -10172,7 +10764,7 @@ async function initialiser(){
         if(collection.engrais) db.engrais = collection.engrais;
         if(collection.produits) db.produits = collection.produits;
         if(collection.especes) db.especes = collection.especes;
-        if(collection.especesSupprimees) db.especesSupprimees = collection.especesSupprimees; db.arbres_sortis = Array.isArray(collection.arbres_sortis) ? collection.arbres_sortis : (db.arbres_sortis||[]); _dedoublonnerSortis();
+        if(collection.especesSupprimees) db.especesSupprimees = collection.especesSupprimees; db.arbres_sortis = Array.isArray(collection.arbres_sortis) ? collection.arbres_sortis : (db.arbres_sortis||[]); if(Array.isArray(collection.forets)) db.forets = collection.forets; _dedoublonnerSortis();
       if(collection.cultivars) db.cultivars = collection.cultivars;
         if(collection.travaux_types) db.travaux_types = collection.travaux_types; if(Array.isArray(collection.emplacements)) db.emplacements = collection.emplacements;
         if(collection.nextPotId) db.nextPotId = collection.nextPotId;
@@ -11704,6 +12296,12 @@ function _fusionTableaux(b, l, r, ctx){
   kr.forEach(traiter); kl.forEach(traiter);
   return out;
 }
+// Un appareil resté sur une ancienne version renvoie une collection sans la clé « forets » :
+// c'est une ignorance, pas une suppression. On l'oublie aussi dans la base pour garder les projets locaux.
+function _baseSansForets(base, distant){
+  if(base && distant && !Array.isArray(distant.forets)) delete base.forets;
+  return base;
+}
 function fusionnerCollections(base, local, distant){
   _canonCache = new WeakMap();
   return _fusion(base||undefined, local, distant, {premiere: !base}, '');
@@ -11723,7 +12321,7 @@ function _appliquerCollectionSync(c){
   (db.pots||[]).forEach(pt=>(pt.photos||[]).forEach(p=>{ if(p.dataUrl) urls.set(_photoKey('pot_'+pt.id,p.id), p.dataUrl); }));
   db.arbres = (c.arbres||[]).map(a=>({...a, photos:(a.photos||[]).map(p=>({...p, dataUrl: urls.get(_photoKey(a.id,p.id))||null}))}));
   db.pots = (c.pots||[]).map(pt=>({...pt, photos:(pt.photos||[]).map(p=>({...p, dataUrl: urls.get(_photoKey('pot_'+pt.id,p.id))||null}))}));
-  ['substrats','melanges','rempotages','engrais','produits','especes','especesSupprimees','arbres_sortis','cultivars','travaux_types','emplacements']
+  ['substrats','melanges','rempotages','engrais','produits','especes','especesSupprimees','arbres_sortis','forets','cultivars','travaux_types','emplacements']
     .forEach(k=>{ if(Array.isArray(c[k])) db[k] = c[k]; });
   _dedoublonnerSortis();
   ['nextId','nextPotId','nextSubId','nextMelId','nextRempId','nextEngId','nextProdId']
@@ -11752,6 +12350,7 @@ function _mediaReferences(c){
     (a.documents||[]).forEach(d=>out.push('doc:'+_docKey(a.id,d.id)));
   });
   (c.pots||[]).forEach(pt=>(pt.photos||[]).forEach(p=>out.push('ph:'+_photoKey('pot_'+pt.id,p.id))));
+  (c.forets||[]).forEach(f=>(f.candidats||[]).forEach(k=>(k.photos||[]).forEach(p=>out.push('ph:'+_photoKey('foret_'+k.id,p.id)))));
   return out;
 }
 async function _mediaLocales(){
@@ -11931,7 +12530,7 @@ async function syncGitHub(opts={}){
         collectionRecuperee = _nbArbres(distant);
       }
       _canonCache = new WeakMap();
-      let fusion = !distant ? local : adopterDepot ? {...distant} : fusionnerCollections(base ? JSON.parse(base.coll) : null, local, distant);
+      let fusion = !distant ? local : adopterDepot ? {...distant} : fusionnerCollections(_baseSansForets(base ? JSON.parse(base.coll) : null, distant), local, distant);
       // Garde-fou 2 : une synchronisation ne fait jamais disparaître en masse des arbres du dépôt
       // sans confirmation (les arbres « sortis de la collection » sont comptés comme présents).
       if(distant && !adopterDepot){
@@ -12320,7 +12919,10 @@ function _feuillesExport(){
   const sujetsF = [];
   db.arbres.forEach(a=>(a.sujets||[]).forEach((x,i)=>sujetsF.push({'N°':a.num||'', 'Pot / composition':a.nom||'', '#':i+1, 'Repère':x.nom||'',
     'Hauteur (cm)':+x.hauteur||'', 'Ø tronc (cm)':+x.diam_tronc||'', 'Ø nébari (cm)':+x.diam_nebari||''})));
-  return [['Arbres',arbres],['Arbres du pot',sujetsF],['Arbres sortis',sortis],['Travaux',travaux],['Soins planifiés',soins],['Rempotages',remp],['Pots',pots],['Santé',sante],['Stocks',stocks]];
+  const foretsF = [];
+  _forets().forEach(f=>_foretVues(f).forEach(v=>foretsF.push({'Projet':f.nom||'', 'N°':v.num||'', 'Nom':v.nom, 'Fiche':v.ref, 'État':_foretEtat(v.etat).lib, 'Rôle':(_foretRole(v.c.role)||{lib:''}).lib,
+    'Hauteur (cm)':v.hauteur||'', 'Ø tronc (cm)':v.diam_tronc||'', 'Ø nébari (cm)':v.diam_nebari||'', 'Contenant':v.c.contenant||'', 'Récolte':v.c.recolte||'', 'Lieu':v.c.lieu||'', 'Notes':v.c.notes||''})));
+  return [['Arbres',arbres],['Arbres du pot',sujetsF],['Projets de forêt',foretsF],['Arbres sortis',sortis],['Travaux',travaux],['Soins planifiés',soins],['Rempotages',remp],['Pots',pots],['Santé',sante],['Stocks',stocks]];
 }
 async function exporterExcel(){
   try{
@@ -12527,7 +13129,7 @@ async function dropboxSauvegarder(){
       nextRempId:db.nextRempId||1, nextEngId:db.nextEngId||1, nextProdId:db.nextProdId||1,
       pots:db.pots||[], substrats:db.substrats||[], melanges:db.melanges||[],
       rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
+      especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), forets:_forets(),
       cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[], arbres:arbresLeger,
       _note:'Synchronisation Dropbox — sans photos'
     });
@@ -12614,7 +13216,7 @@ function _buildSyncPayloadRaw(){
     nextRempId:db.nextRempId||1, nextEngId:db.nextEngId||1, nextProdId:db.nextProdId||1,
     pots:potsLeger, substrats:db.substrats||[], melanges:db.melanges||[],
     rempotages:db.rempotages||[], engrais:db.engrais||[], produits:db.produits||[],
-    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(),
+    especes:db.especes||[], especesSupprimees:db.especesSupprimees||[], arbres_sortis:_sortisLeger(), forets:_forets(),
     cultivars:db.cultivars||[], travaux_types:db.travaux_types||[], emplacements:db.emplacements||[], arbres:arbresLeger
   };
   return raw;
