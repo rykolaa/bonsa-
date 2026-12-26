@@ -1,0 +1,28 @@
+name: Liste commune
+# Sur une proposition « [Liste commune] … », le propriétaire du dépôt répond :
+#   ok   → l'espèce ou le cultivar est ajouté à liste-commune.json et la proposition est fermée
+#   non  → la proposition est fermée sans rien ajouter
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: liste-commune
+  cancel-in-progress: false
+jobs:
+  traiter:
+    if: >-
+      !github.event.issue.pull_request && github.event.issue.state == 'open' &&
+      startsWith(github.event.issue.title, '[Liste commune]') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Traiter la réponse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/liste-commune.mjs

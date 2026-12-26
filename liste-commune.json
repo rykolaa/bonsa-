@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "especes": [
+    {"nom": "Genévrier nain", "latin": "Juniperus communis var. saxatilis", "emoji": "🌿", "de": "Zwerg-Wacholder", "it": "Ginepro nano", "en": "Dwarf juniper"},
+    {"nom": "Vigne vierge", "latin": "Parthenocissus quinquefolia", "emoji": "🍁", "de": "Wilder Wein", "it": "Vite americana", "en": "Virginia creeper"}
+  ],
+  "cultivars": [
+    {"espece": "Genévrier de Chine", "nom": "Itoigawa"}
+  ]
+}
