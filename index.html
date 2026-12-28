@@ -7573,19 +7573,6 @@ function supprimerProduit(id){
 }
 
 // ── GESTION DES ESPÈCES ────────────────────────────────────────────────────────
-// Noms de l'espèce dans les autres langues : ceux du dictionnaire de l'app, sinon ceux de la liste commune
-let _dicoNoms=null;
-function nomsLangues(e){
-  if(!_dicoNoms){ try{ _dicoNoms=JSON.parse(document.getElementById('i18n-dico').textContent); }catch(x){ _dicoNoms={}; } }
-  const d=_dicoNoms[e.nom]||[], k=COMMUN.especes.find(x=>x.nom===e.nom)||{};
-  return {fr:e.nom, de:d[0]||k.de||'', it:d[1]||k.it||'', en:d[2]||k.en||''};
-}
-function lignesNomsLangues(e){
-  if(e.nom==='Autre') return '';
-  const n=nomsLangues(e), l=['fr','it','de','en'].filter(x=>x!==LANGUE && n[x]);
-  if(!l.some(x=>x!=='fr')) return '';
-  return `<div data-notr class="esp-langues" style="font-size:12px;line-height:1.45;margin-top:3px">${l.map(x=>`<div lang="${x}"><span style="display:inline-block;width:24px;font-size:10px;color:var(--stone)">${x.toUpperCase()}</span>${esc(n[x])}</div>`).join('')}</div>`;
-}
 function renderEspeces(c){
   const liste = getEspeces();
   const supprimees = db.especesSupprimees || [];
@@ -7614,7 +7601,6 @@ function renderEspeces(c){
       <div style="flex:1;min-width:0">
         <div style="font-weight:500;font-size:14px">${e.nom} ${isCustom?'<span style="font-size:10px;background:var(--moss-light);color:var(--moss);border-radius:4px;padding:1px 5px">perso</span>':''}${e._commun?'<span style="font-size:10px;background:#e6eef7;color:#2b5a8a;border-radius:4px;padding:1px 5px" title="Espèce de la liste commune">🌍 commune</span>':''}</div>
         <div style="font-size:12px;color:var(--stone);font-style:italic">${e.latin||'—'}</div>
-        ${lignesNomsLangues(e)}
         ${nbCvs?`<div style="font-size:11px;color:var(--moss-mid);margin-top:2px" onclick="event.stopPropagation();openCultivarManager('${e.nom.replace(/'/g,"\\'")}')">${nbCvs} cultivar${nbCvs>1?'s':''} ›</div>`:''}
       </div>
       <div style="text-align:right;flex-shrink:0">
