@@ -1555,59 +1555,6 @@ function fmtDate(d){
 function daysUntil(d){if(!d)return null;return Math.ceil((new Date(d)-new Date())/(864e5))}
 function fmtCHF(n){if(!n&&n!==0)return '—';return new Intl.NumberFormat('fr-CH',{style:'currency',currency:'CHF'}).format(n)}
 
-// ── SEED DATA ─────────────────────────────────────────────────────────────────
-function seedData(){
-  db.arbres = [
-    {id:1,num:'YUG-001',nom:'Kuromatsu',espece:'Pin cembro / Arole',style:'Droit formel',origine:'Achat',stade:'Arbre de collection',cultivar:'',hauteur:52,diam_tronc:8.5,diam_houppier:45,diam_nebari:12,localisation:'Terrasse Est',alt:'',gps:'',pepiniere:'Pépinière Yamaji (Japon)',donnateur:'',date_acq:'2018-03-15',prix:850,sante:92,notes:'Superbe pad de végétation. Rempotage effectué printemps 2024. Aiguilles courtes typiques du kokufu.',prochain_soin:'2025-03-01',type_soin:'Rempotage',
-      travaux:[{date:'2024-03-20',type:'Rempotage',desc:'Nouveau substrat akadama/pumice 60/40. Réduction légère du volume racinaire.',cout:0,photoAv:'',photoAp:''},{date:'2024-07-15',type:'Taille',desc:'Taille de ramification estivale, pincement des bougies.',cout:0},{date:'2023-10-01',type:'Ligature',desc:'Ligature branche principale gauche avec fil aluminium 3mm.',cout:0},{date:'2023-03-10',type:'Rempotage',desc:'Rempotage de printemps dans même pot.',cout:0}],
-      photos:[],sante_obs:[{date:'2024-08-01',probleme:'',diagnostic:'Arbre en excellente santé',traitement:'',resultat:'Bon',dateCtrl:'2024-10-01'}],valuations:[{date:'2024-01-01',valeur:1200,motif:'Estimation annuelle'}]},
-    {id:2,num:'YUG-002',nom:'Momiji Rouge',espece:'Érable palmé',style:'Moyogi',origine:'Achat',stade:'Avancé',cultivar:'Deshojo',hauteur:42,diam_tronc:5.2,diam_houppier:38,diam_nebari:9,localisation:'Terrasse Ouest',alt:'',gps:'',pepiniere:'Importation Japon',donnateur:'',date_acq:'2020-05-10',prix:620,sante:85,notes:'Magnifique coloration automnale rouge vif. Protéger en hiver sous -5°C. Cultivar Deshojo.',prochain_soin:'2025-04-01',type_soin:'Rempotage',
-      travaux:[{date:'2024-09-01',type:'Taille',desc:'Taille post-estivale pour densifier la ramification.',cout:0},{date:'2024-04-10',type:'Engrais',desc:'NPK équilibré printemps Bio-Gold.',cout:15},{date:'2024-02-15',type:'Rempotage',desc:'Reprise après 4 ans. Akadama fine.',cout:0},{date:'2023-07-20',type:'Ligature',desc:'Ligature branche secondaire.',cout:0}],
-      photos:[],sante_obs:[{date:'2024-09-15',probleme:'Quelques feuilles brûlées',diagnostic:'Excès de soleil',traitement:'Ombrage partiel',resultat:'Amélioration',dateCtrl:'2024-10-15'}],valuations:[{date:'2024-01-01',valeur:750,motif:'Estimation annuelle'}]},
-    {id:3,num:'YUG-003',nom:'Shimpaku',espece:'Genévrier itoigawa',style:'Cascade',origine:'Yamadori',stade:'Arbre de collection',cultivar:'',hauteur:25,diam_tronc:6.8,diam_houppier:55,diam_nebari:11,localisation:'Table centrale',alt:'1450m',gps:'46.12N 7.05E',pepiniere:'',donnateur:'',date_acq:'2015-08-22',prix:0,sante:96,notes:'Yamadori exceptionnel récolté en altitude. Jin et shari naturels spectaculaires. Pot cascade Tokoname.',prochain_soin:'2025-06-01',type_soin:'Déligature',
-      travaux:[{date:'2024-06-05',type:'Déligature',desc:'Retrait ligatures après 8 mois. Résultat excellent.',cout:0},{date:'2023-11-20',type:'Ligature',desc:'Ligature branches avant et arrière avec fil aluminium.',cout:0},{date:'2024-03-01',type:'Rempotage',desc:'Substrat 100% pumice pour bon drainage.',cout:0},{date:'2024-08-10',type:'Jin / Shari',desc:'Extension du shari sur branche secondaire.',cout:0}],
-      photos:[],sante_obs:[],valuations:[{date:'2024-01-01',valeur:2500,motif:'Pièce de collection yamadori'}]},
-    {id:4,num:'YUG-004',nom:'Beni Kawa',espece:'Érable palmé',style:'Lettré',origine:'Bouture',stade:'En développement',cultivar:'Beni Kawa',hauteur:58,diam_tronc:2.8,diam_houppier:18,diam_nebari:4,localisation:'Serre froide',alt:'',gps:'',pepiniere:'',donnateur:'',date_acq:'2021-01-08',prix:45,sante:68,notes:'Écorce à rayures rouges typique du cultivar. Quelques feuilles jaunissantes à surveiller. Arbre en développement.',prochain_soin:'2024-11-15',type_soin:'Traitement phytosanitaire',
-      travaux:[{date:'2024-08-20',type:'Traitement phytosanitaire',desc:'Fongicide préventif — légère suspicion de verticilliose.',cout:8},{date:'2024-05-01',type:'Taille',desc:'Sélection des pousses, orientation de la ramification.',cout:0},{date:'2024-02-01',type:'Rempotage',desc:'Réduction du volume racinaire.',cout:0}],
-      photos:[],sante_obs:[{date:'2024-08-18',probleme:'Jaunissement foliaire',diagnostic:'Possible chlorose ou verticilliose',traitement:'Fongicide + réduction arrosage',resultat:'En attente',dateCtrl:'2024-11-15'}],valuations:[]},
-    {id:5,num:'YUG-005',nom:'Chojubai',espece:'Cognassier du Japon',style:'Moyogi',origine:'Achat',stade:'Avancé',cultivar:'',hauteur:35,diam_tronc:4.1,diam_houppier:30,diam_nebari:7,localisation:'Terrasse Est',alt:'',gps:'',pepiniere:'Collection privée Suisse',donnateur:'',date_acq:'2019-07-30',prix:380,sante:88,notes:'Floraison spectaculaire en mars. Lentilles de fleurs doubles rouge écarlate. Pot rond Tokoname.',prochain_soin:'2025-03-15',type_soin:'Taille post-floraison',
-      travaux:[{date:'2024-03-20',type:'Observation',desc:'Floraison abondante — environ 80 fleurs.',cout:0},{date:'2024-07-10',type:'Taille',desc:'Pincement estival pour densifier.',cout:0},{date:'2023-04-01',type:'Rempotage',desc:'Kanuma pur, nettoyage des racines.',cout:0}],
-      photos:[],sante_obs:[],valuations:[]},
-    {id:6,num:'YUG-006',nom:'Zelkova',espece:'Orme champêtre',style:'Balai',origine:'Semis',stade:'En développement',cultivar:'',hauteur:38,diam_tronc:3.2,diam_houppier:32,diam_nebari:6,localisation:'Terrasse Ouest',alt:'',gps:'',pepiniere:'',donnateur:'',date_acq:'2022-04-12',prix:25,sante:80,notes:'Silhouette de balai en construction. Bon potentiel. Rempotage annuel recommandé.',prochain_soin:'2025-02-15',type_soin:'Rempotage',
-      travaux:[{date:'2024-10-01',type:'Ligature',desc:'Ligature branche basse pour horizontal.',cout:0},{date:'2024-06-20',type:'Taille',desc:'Taille ramification secondaire.',cout:0},{date:'2024-03-15',type:'Engrais',desc:'Granulés Bio-Gold 6-6-6.',cout:12}],
-      photos:[],sante_obs:[],valuations:[]},
-    {id:7,num:'YUG-007',nom:'Mélèze Alpin',espece:'Mélèze d\'Europe',style:'Battu par les vents',origine:'Yamadori',stade:'Pré-bonsaï',cultivar:'',hauteur:60,diam_tronc:4.5,diam_houppier:40,diam_nebari:8,localisation:'Table centrale',alt:'1800m',gps:'46.45N 7.22E',pepiniere:'',donnateur:'',date_acq:'2023-05-05',prix:0,sante:75,notes:'Collecte personnelle. Mouvement naturel exceptionnel. Reprise en cours de consolidation.',prochain_soin:'2025-05-01',type_soin:'Rempotage',
-      travaux:[{date:'2024-04-10',type:'Rempotage',desc:'Premier rempotage post-collecte en substrat drainant.',cout:0},{date:'2024-09-01',type:'Observation',desc:'Bonne reprise, toutes les branches ont survécu.',cout:0}],
-      photos:[],sante_obs:[],valuations:[]}
-  ];
-  db.nextId = 8;
-  // ── DONNÉES ATELIER ────────────────────────────────────────────────────────
-  db.pots = [
-    {id:1,nom:'Ovale Tokoname bleu',forme:'Ovale',matiere:'Grès japonais',long:42,larg:30,haut:8,poids:1.2,prix:180,provenance:'Tokoname, Japon',fournisseur:'Yamaaki Koubou',date_acq:'2022-06-10',statut:'utilisé',arbre_id:3,notes:'Glacure bleu nuit, pieds dorés.',photos:[],id_couleur:'#4a6fa5'},
-    {id:2,nom:'Rectangle grès gris',forme:'Rectangle',matiere:'Grès chinois',long:38,larg:26,haut:7,poids:0.9,prix:65,provenance:'Yixing, Chine',fournisseur:'Bonsai Maillot',date_acq:'2021-03-20',statut:'utilisé',arbre_id:2,notes:'Non émaillé, texture fine.',photos:[],id_couleur:'#8a8a7e'},
-    {id:3,nom:'Training pot rond',forme:'Rond',matiere:'Plastique',long:25,larg:25,haut:12,poids:0.2,prix:8,provenance:'Suisse',fournisseur:'Jardinerie locale',date_acq:'2023-01-01',statut:'libre',arbre_id:null,notes:'Pour développement racines.',photos:[],id_couleur:'#5a5a4a'},
-  ];
-  db.nextPotId = 4;
-  db.substrats = [
-    {id:1,nom:'Akadama fine',marque:'Ibaraki',granulo:'1–3 mm',sac_litres:14,sac_prix:28,sacs_total:3,litres_restants:22,notes:'Base drainante, retient humidité.',couleur:'#c8703a'},
-    {id:2,nom:'Pumice volcanique',marque:'Kanuma Rock',granulo:'2–6 mm',sac_litres:10,sac_prix:18,sacs_total:2,litres_restants:15,notes:'Excellente aération racinaire.',couleur:'#d4c49a'},
-    {id:3,nom:'Kanuma',marque:'Ibaraki',granulo:'1–3 mm',sac_litres:14,sac_prix:32,sacs_total:1,litres_restants:8,notes:'Spécifique érables et azalées.',couleur:'#e8a84a'},
-    {id:4,nom:'Kiryu',marque:'Fujiyama',granulo:'2–4 mm',sac_litres:14,sac_prix:24,sacs_total:2,litres_restants:19,notes:'Bon drainage, neutre en pH.',couleur:'#b4b49a'},
-  ];
-  db.nextSubId = 5;
-  db.melanges = [
-    {id:1,nom:'Mélange Conifères',composants:[{sub_id:1,pct:40},{sub_id:2,pct:40},{sub_id:4,pct:20}],litres_total:8,notes:'Pour pins et genévriers. pH neutre, très drainant.',date_creation:'2024-03-01'},
-    {id:2,nom:'Mélange Feuillus',composants:[{sub_id:1,pct:60},{sub_id:2,pct:30},{sub_id:4,pct:10}],litres_total:5,notes:'Érables et feuillus caducs. Bon équilibre humidité/drainage.',date_creation:'2024-03-15'},
-    {id:3,nom:'Mélange Azalées',composants:[{sub_id:3,pct:80},{sub_id:2,pct:20}],litres_total:3,notes:'Acide, spécifique rhododendrons et Chojubai.',date_creation:'2024-04-01'},
-  ];
-  db.nextMelId = 4;
-  db.rempotages = [
-    {id:1,arbre_id:1,date:'2024-03-20',pot_id:1,melange_id:1,litres_utilises:2.5,notes:'Racines saines, réduction légère. Bon départ de végétation.',photos:[],videos:[],cout_total:0},
-    {id:2,arbre_id:2,date:'2024-02-15',pot_id:2,melange_id:2,litres_utilises:1.8,notes:'Reprise après 4 ans. Nébari amélioré.',photos:[],videos:[],cout_total:0},
-  ];
-  db.nextRempId = 3;
-}
-
 // ── RENDER ────────────────────────────────────────────────────────────────────
 // ── FILTRES COMBINABLES ───────────────────────────────────────────────────────
 // Une valeur au plus par rubrique (Style, Origine, Espèce, Taille, Complétude,
