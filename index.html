@@ -95,7 +95,9 @@ body{font-family:var(--ff-body);background:var(--parchment);color:var(--ink);fon
      sur iPhone (barre d'adresse Safari, encoche) et pousser le pied de page
      (bouton Enregistrer) hors de l'écran sur les longs formulaires. dvh suit
      la hauteur réellement visible ; 80vh reste une limite de secours. */
-  .modal{max-height:80vh;max-height:80dvh}
+  /* 100 % de la zone visible (et non vh/dvh, multipliés par le zoom) : le pied de la fenêtre reste toujours à l'écran */
+  .modal-overlay .modal{max-height:calc(100% - 12px)}   /* .modal-overlay : prioritaire sur la règle générale plus bas */
+  .modal-body{min-height:0}
   .topbar{position:relative}
   /* Sur mobile, seul le kanji 幽 sert de logo : le nom complet prenait la place de la recherche. */
   .logo{font-size:0;gap:0}
