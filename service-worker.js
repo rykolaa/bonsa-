@@ -10,7 +10,7 @@
 // Les données (collection, photos) restent dans localStorage/IndexedDB,
 // ce service worker ne touche à rien de tout ça.
 
-const CACHE_NAME = 'yugen-bonsai-shell-v4';
+const CACHE_NAME = 'yugen-bonsai-shell-v5';
 
 const CORE_ASSETS = [
   './',
@@ -53,6 +53,10 @@ self.addEventListener('fetch', (event) => {
   // (api.github.com pour la sync Gist, Google Fonts, etc.) — on les laisse
   // filer directement au réseau sans passer par le cache du service worker.
   if (!isSameOrigin) return;
+
+  // La version de test (dossier test/) est une page à part : ne jamais l'intercepter,
+  // sinon elle serait mise en cache à la place de la vraie app.
+  if (url.pathname.startsWith(new URL('./test/', self.location).pathname)) return;
 
   const isNavigation = req.mode === 'navigate';
   const isAppShellDoc = isNavigation || url.pathname.endsWith('index.html');
